@@ -1,6 +1,6 @@
 # Prüfungs-Editor für Moodle-HTML-Abgaben
 
-Erstelle Prüfungen, Klassenarbeiten und Kurztests als **eigenständige HTML-Datei**, die in Moodle als Aktivität „Datei“ liegt und die Lösung per Klick als Abgabe in eine Moodle-Aufgabe schreibt – **ohne KI, ohne Installation**.
+Freier Browser-Editor, mit dem Lehrkräfte Prüfungen und Kurztests als **eigenständige HTML-Datei** für Moodle bauen: mit Zeit- und Fokussperre, Zusatzzeit und automatischer Abgabe in eine Moodle-Aufgabe. Läuft komplett im Browser, **ohne KI und ohne Installation**.
 
 **Editor im Browser (GitHub Pages):** https://herr-fr.github.io/Pr-fungs-Editor-f-r-Moodle-HTML-Abgaben/
 
@@ -36,4 +36,4 @@ Erstelle Prüfungen, Klassenarbeiten und Kurztests als **eigenständige HTML-Dat
 
 ## Lizenz
 
-[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.de): Nutzung und Weitergabe mit Namensnennung, **keine kommerzielle Nutzung, keine Bearbeitung**. Siehe `LICENSE`.
+[GNU General Public License v3.0](LICENSE) (GPL-3.0). Du darfst das Projekt nutzen, verändern und weitergeben; abgeleitete Werke müssen ebenfalls unter der GPL-3.0 stehen.
