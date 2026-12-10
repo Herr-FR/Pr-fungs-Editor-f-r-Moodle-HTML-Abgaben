@@ -50,6 +50,7 @@ code,pre{background:var(--gh);border-radius:4px;padding:1px 5px;font-size:13px}p
 .exp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .exp .karte{margin:0}
 ul.h li,ol.h li{margin:5px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow:auto;z-index:50}.modal>div{background:#fff;border-radius:10px;max-width:780px;width:100%;padding:18px 20px;border:3px solid var(--bd)}.modal label.o{display:block;margin:6px 0;font-weight:400}.modal textarea{font-family:Consolas,monospace;font-size:13px}
 </style>
 </head>
 <body>
@@ -57,10 +58,12 @@ ul.h li,ol.h li{margin:5px 0}
 <div class="leiste">
 <button class="btn" data-a="neu">Neues Projekt</button>
 <button class="btn z" data-a="beispiel">Beispiel laden</button>
+<button class="btn" data-a="import">Prüfung importieren (PDF, Word, Markdown)</button>
 <button class="btn z" data-a="oeffnen">Projekt öffnen (.json)</button>
 <button class="btn z" data-a="speichern">Projekt speichern (.json)</button>
 <span class="hint" id="saved">Änderungen werden automatisch in diesem Browser gesichert.</span>
 <input type="file" id="datei" accept=".json,application/json" hidden>
+<input type="file" id="impdatei" accept=".pdf,.docx,.md,.markdown,.txt" hidden>
 </div>
 <div class="tabs" id="tabs"></div>
 <div class="layout"><main id="main"></main><aside class="check" id="checkbox"><div class="kk">Punkte- und Qualitäts-Check</div><div class="in" id="check"></div></aside></div>
@@ -68,6 +71,7 @@ ul.h li,ol.h li{margin:5px 0}
 <footer style="border-top:2px solid var(--bh);padding:12px 24px;font-size:13px;color:#555;background:var(--gh)">Prüfungs-Editor für Moodle-HTML-Abgaben · © Herr-FR · Lizenz <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a> (freie Software) · <a href="https://github.com/Herr-FR/Pr-fungs-Editor-f-r-Moodle-HTML-Abgaben">Quellcode und Anleitung auf GitHub</a></footer>
 <script>
 "use strict";
+/*%%IMPORT_JS%%*/
 const TPL=%%TEMPLATE_JSON%%;
 const MODUL=%%MODUL_JSON%%;
 const BEISPIEL=%%BEISPIEL_JSON%%;
@@ -177,7 +181,7 @@ function renderHilfe(){return `<h2>Kurzanleitung</h2><ol class="h">
 <li><b>Moodle:</b> Modus, PDF, Aufgaben-ID festlegen.</li>
 <li><b>Export:</b> Schüler-HTML (für Moodle), Lehrerexemplar (Erwartungshorizont, Notenschlüssel), Druckversion.</li>
 <li><b>Projekt speichern:</b> Mit „Projekt speichern (.json)“ sicherst du alles in einer Datei, die du später wieder öffnen oder an Kolleginnen und Kollegen weitergeben kannst.</li></ol>
-<h2>Aufgabentypen</h2><ul class="h"><li><b>Zuordnung (Dropdown):</b> pro Zeile ein Begriff und eine Auswahlliste (z. B. Gerät → Endgerät/Zwischengerät). Je Zeile ein Teil mit 1 Punkt.</li>
+<h2>Vorhandene Prüfung importieren</h2><p>Mit „Prüfung importieren“ liest der Editor eine bestehende Prüfung als <b>Word (.docx)</b>, <b>PDF</b> oder <b>Markdown/Text</b> ein und legt daraus Aufgaben an. Erkannt werden „Teil A/B/C“, „Aufgabe 1“ oder „1.“, Teilaufgaben „a)“, Punkte wie „(4 P.)“, Antwortoptionen „[ ] …“ und „Lösung: …“. Danach unbedingt im Tab „Aufgaben“ prüfen und nacharbeiten. Für PDFs wird einmalig die Bibliothek pdf.js aus dem Internet geladen; Word und Markdown funktionieren offline.</p><h2>Aufgabentypen</h2><ul class="h"><li><b>Zuordnung (Dropdown):</b> pro Zeile ein Begriff und eine Auswahlliste (z. B. Gerät → Endgerät/Zwischengerät). Je Zeile ein Teil mit 1 Punkt.</li>
 <li><b>Einfachauswahl:</b> Frage mit mehreren Antworten, genau eine richtig.</li><li><b>Kurzantwort:</b> eine Zeile (Nennungen).</li><li><b>Freitext:</b> mehrzeilig (Erläutern, Begründen, Entwickeln).</li></ul>
 <h2>Schreibweisen</h2><pre>**fett**   *kursiv*   Leerzeile = neuer Absatz
 
@@ -301,6 +305,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
     case"pdup":pl().splice(+d.p+1,0,clone(pl()[+d.p]));break;
     case"neu":if(confirm("Neues, leeres Projekt beginnen? Nicht gespeicherte Änderungen gehen verloren (vorher als .json speichern).")){P=neuesProjekt();ui={tab:"rahmen",v:0}}else re=false;break;
     case"beispiel":if(confirm("Das Beispiel (Kurztest Networking Basics, Varianten A und B) ersetzt das aktuelle Projekt. Fortfahren?")){P=clone(BEISPIEL);P.meta.keyPrefix="test-"+rid();ui={tab:"aufgaben",v:0}}else re=false;break;
+    case"import":$("#impdatei").click();re=false;break;
     case"oeffnen":$("#datei").click();re=false;break;
     case"speichern":dl(fname(P.meta.dateiPrefix)+"_Projekt.json","application/json",JSON.stringify(P,null,1));re=false;break;
     case"neuerkey":P.meta.keyPrefix="test-"+rid();break;
@@ -317,6 +322,38 @@ function eingabe(e){const el=e.target;if(!el.dataset||!el.dataset.b)return;setv(
   sichern();if(e.type==="change"&&el.dataset.r)render();else check()}
 document.addEventListener("input",eingabe);document.addEventListener("change",eingabe);
 $("#datei").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.meta||!o.varianten||!o.varianten.length)throw 0;P=o;ui={tab:"aufgaben",v:0};sichern();render()}catch(x){alert("Diese Datei ist kein gültiges Projekt (.json aus diesem Editor).")}};r.readAsText(f);e.target.value=""});
+
+/* ---------- Import-Dialog ---------- */
+let IMPS=null;
+function impModal(){const o=IMPS;if(!o)return;let m=$("#impmodal");if(!m){m=document.createElement("div");m.id="impmodal";m.className="modal";document.body.appendChild(m)}
+  const r=o.res,pt=r.pts,tot=pt.A+pt.B+pt.C,n=g=>r.tasks[g].length;
+  m.innerHTML=`<div role="dialog" aria-label="Import"><h2>Import: ${esc(o.name)}</h2>
+  <div class="box"><b>Erkannt:</b> ${r.n} Aufgabe(n), ${tot} Punkte gesamt<br>Teil A: ${n("A")} Aufgabe(n), ${pt.A} P. · Teil B: ${n("B")} Aufgabe(n), ${pt.B} P. · Teil C: ${n("C")} Aufgabe(n), ${pt.C} P.${r.meta.titel?`<br>Titel: ${esc(r.meta.titel)}`:""}${r.meta.dauerMin?` · Dauer: ${r.meta.dauerMin} Min.`:""}${r.situation?`<br>Situation: ${esc(r.situation.slice(0,140))}${r.situation.length>140?" …":""}`:""}</div>
+  ${r.warn.length?`<ul class="msgs">${r.warn.map(w=>`<li class="warn">${esc(w)}</li>`).join("")}</ul>`:""}
+  <label class="f">Wohin importieren?</label>
+  <label class="o"><input type="radio" name="impziel" value="neu" ${o.ziel==="neu"?"checked":""}> Als <b>neue Variante</b> zum aktuellen Projekt hinzufügen</label>
+  <label class="o"><input type="radio" name="impziel" value="ersetzen" ${o.ziel==="ersetzen"?"checked":""}> Aufgaben der <b>aktuellen Variante ersetzen</b></label>
+  <label class="o"><input type="radio" name="impziel" value="projekt" ${o.ziel==="projekt"?"checked":""}> Als <b>neues Projekt</b> (ersetzt alles, übernimmt Titel, Dauer und Punkte aus der Datei)</label>
+  <details ${r.n?"":"open"} style="margin-top:10px"><summary><b>Erkannter Text (zum Korrigieren)</b></summary>
+  <p class="hint">Hier kannst du den Text verbessern, bevor die Aufgaben angelegt werden. Erwartet: „Teil A/B/C“, „Aufgabe 1“ oder „1.“, Teilaufgaben „a)“, Punkte „(4 P.)“, Antwortoptionen „[ ] …“, Erwartung „Lösung: …“.</p>
+  <textarea id="imptext" rows="12">${esc(o.text)}</textarea><p><button class="btn z k" data-a="imp-neu">Neu erkennen</button></p></details>
+  <p class="hint">Der Import ist eine Hilfe: Tabellen aus PDFs, Zuordnungsaufgaben und Lösungen müssen oft nachbearbeitet werden. Prüfe alles im Tab „Aufgaben“ und rechts im Check.</p>
+  <p style="text-align:right;display:flex;gap:8px;justify-content:flex-end"><button class="btn z" data-a="imp-x">Abbrechen</button><button class="btn" data-a="imp-ok" ${r.n?"":"disabled"}>Übernehmen</button></p></div>`}
+function impStart(text,name){IMPS={name,text,res:IMP.parse(text),ziel:"neu"};impModal()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a^=imp-]");if(!b||!IMPS)return;const a=b.dataset.a;
+  const z=document.querySelector("input[name=impziel]:checked");if(z)IMPS.ziel=z.value;
+  if(a==="imp-x"){IMPS=null;$("#impmodal").remove();return}
+  if(a==="imp-neu"){IMPS.text=$("#imptext").value;IMPS.res=IMP.parse(IMPS.text);impModal();return}
+  if(a==="imp-ok"){const r=IMP.parse($("#imptext")?$("#imptext").value:IMPS.text),ziel=IMPS.ziel;
+    if(ziel==="projekt"){if(!confirm("Das aktuelle Projekt wird ersetzt. Nicht gespeicherte Änderungen gehen verloren (vorher als .json speichern). Fortfahren?"))return;
+      P=neuesProjekt();const M=P.meta,x=r.meta;if(x.titel){M.titel=x.titel;M.dateiPrefix=fname(x.titel).slice(0,60)}if(x.dauerMin)M.dauerMin=x.dauerMin;M.punkte=x.punkte||r.pts.A+r.pts.B+r.pts.C||100;if(x.hilfsmittel)M.hilfsmittel=x.hilfsmittel;
+      Object.keys(r.teile).forEach(g=>{if(r.teile[g])M.teile[g]=r.teile[g]});const v=P.varianten[0];v.situation=r.situation;v.tasks=r.tasks;ui={tab:"aufgaben",v:0}}
+    else if(ziel==="ersetzen"){if(!confirm("Alle Aufgaben der Variante "+V().name+" werden ersetzt. Fortfahren?"))return;const v=V();v.tasks=r.tasks;if(r.situation)v.situation=r.situation;ui.tab="aufgaben"}
+    else{const v=leereVar(String.fromCharCode(65+P.varianten.length));v.tasks=r.tasks;v.situation=r.situation;P.varianten.push(v);ui={tab:"aufgaben",v:P.varianten.length-1}}
+    IMPS=null;$("#impmodal").remove();sichern();render()}});
+$("#impdatei").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  $("#saved").textContent="Lese "+f.name+" …";
+  try{const t=await IMP.lesen(f);impStart(t,f.name);$("#saved").textContent="Datei gelesen: "+f.name}catch(x){$("#saved").textContent="";alert("Import nicht möglich: "+x.message)}});
 P=laden();render();
 </script>
 </body>

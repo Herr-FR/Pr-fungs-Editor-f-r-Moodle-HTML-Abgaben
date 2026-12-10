@@ -41,6 +41,8 @@ P=dict(version=1,meta=dict(titel=M['titel'],untertitel=M['untertitel'],dateiPref
    varianten=[dict(name=k,situation=h2m(v['situation']),kurz=M['situationKurz'][k],aufgabeId=0,tasks=conv(v['tasks'])) for k,v in ex['varianten'].items()])
 j=lambda o: json.dumps(o,ensure_ascii=False).replace('</','<\\/')
 src=open(os.path.join(HERE,'editor_src.html'),encoding='utf8').read()
-out=src.replace('%%TEMPLATE_JSON%%',j(tpl)).replace('%%MODUL_JSON%%',j(modul)).replace('%%BEISPIEL_JSON%%',j(P))
+imp=open(os.path.join(HERE,'import.js'),encoding='utf8').read()
+assert '</script' not in imp
+out=src.replace('/*%%IMPORT_JS%%*/',imp).replace('%%TEMPLATE_JSON%%',j(tpl)).replace('%%MODUL_JSON%%',j(modul)).replace('%%BEISPIEL_JSON%%',j(P))
 open(os.path.join(HERE,'..','index.html'),'w',encoding='utf8').write(out)
 print(len(out))

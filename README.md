@@ -11,6 +11,7 @@ Freier Browser-Editor, mit dem Lehrkräfte Prüfungen und Kurztests als **eigens
 - Automatische Abgabe bei Zeitende, Antworten werden zwischengespeichert, Neuladen setzt den Timer nicht zurück
 - Abgabe als Text (HTML oder Markdown) und optional als PDF in die Moodle-Aufgabe
 - Varianten A/B, AFB-Kontrolle (30/50/20), IHK- oder 15-Punkte-Raster
+- **Import vorhandener Prüfungen** als Word (.docx), PDF oder Markdown/Text: der Editor legt daraus Teile, Aufgaben, Teilaufgaben und Punkte an (siehe `beispiele/Beispiel_Import.*`). PDF-Import lädt einmalig pdf.js aus dem Internet, Word und Markdown laufen offline.
 - Export: Schüler-HTML, Lehrerexemplar (Erwartungshorizont, Notenschlüssel), Druckversion
 
 ## Inhalt des Repos
