@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prüfungs-Editor für Moodle-HTML-Abgaben</title>
+<style>
+:root{--bd:#14508C;--b:#1E87C8;--bh:#B9DCF5;--bx:#944261;--gh:#F0F0F0;--cr:#FFFBF6;--tx:#1A1A1A;--ok:#1d7a3d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Roboto,Arial,sans-serif;color:var(--tx);line-height:1.25;font-size:15px;background:#fff}
+.kopf{background:linear-gradient(120deg,var(--b),var(--bd));color:#fff;padding:18px 24px 14px;border-bottom:6px solid var(--bh)}
+.kopf h1{margin:0 0 4px;font-size:26px}.kopf p{margin:0;font-size:14px}
+.leiste{display:flex;flex-wrap:wrap;gap:8px;padding:10px 24px;background:var(--gh);border-bottom:2px solid var(--bh);align-items:center}
+.tabs{display:flex;gap:4px;padding:10px 24px 0;border-bottom:2px solid var(--bh);flex-wrap:wrap}
+.tab{font:inherit;font-weight:700;background:var(--gh);color:var(--bd);border:2px solid var(--bh);border-bottom:0;border-radius:8px 8px 0 0;padding:9px 16px;cursor:pointer}
+.tab.on{background:var(--bd);color:#fff;border-color:var(--bd)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding:18px 24px 80px;max-width:1400px;margin:0 auto}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}}
+h2{color:var(--bd);font-size:20px;margin:0 0 10px}
+h3{color:var(--bd);font-size:16px;margin:0}
+.karte{border:2px solid var(--bh);border-radius:8px;margin:12px 0;background:#fff}
+.karte>.kk{background:var(--gh);border-bottom:2px solid var(--bh);padding:8px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-radius:6px 6px 0 0}
+.karte>.in{padding:12px}
+.teilkopf{background:var(--bd);color:#fff;border-radius:8px;padding:9px 14px;margin:22px 0 6px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.teilkopf small{opacity:.85}
+.part{border:1.5px dashed var(--bh);border-radius:6px;padding:10px;margin:10px 0;background:var(--cr)}
+label.f{display:block;font-weight:700;font-size:13px;color:var(--bd);margin:8px 0 3px}
+input[type=text],input[type=number],textarea,select{font:inherit;width:100%;border:2px solid var(--bh);border-radius:6px;padding:7px 9px;background:#fff;color:var(--tx)}
+textarea{resize:vertical;line-height:1.3}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--b);outline-offset:1px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+@media (max-width:700px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.btn{font:inherit;font-weight:700;background:var(--bd);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+.btn:hover{background:var(--b)}
+.btn.z{background:#fff;color:var(--bd);border:2px solid var(--bd)}.btn.z:hover{background:var(--bh)}
+.btn.r{background:#fff;color:var(--bx);border:2px solid var(--bx)}.btn.r:hover{background:var(--bx);color:#fff}
+.btn.k{padding:4px 9px;font-size:13px}
+.hint{font-size:13px;color:#555;margin:3px 0 0}
+.check{position:sticky;top:10px;align-self:start;border:2px solid var(--bh);border-radius:8px;background:#fff}
+.check .kk{background:var(--bd);color:#fff;padding:8px 12px;border-radius:6px 6px 0 0;font-weight:700}
+.check .in{padding:10px 12px}
+.check table{border-collapse:collapse;width:100%;font-size:14px}.check td,.check th{border-bottom:1px solid var(--gh);padding:4px 3px;text-align:left}
+.ok{color:var(--ok);font-weight:700}.warn{color:var(--bx);font-weight:700}
+.msgs{margin:8px 0 0;padding-left:18px;font-size:13px}.msgs li{margin:3px 0}
+.varbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.vt{font:inherit;font-weight:700;border:2px solid var(--bd);background:#fff;color:var(--bd);border-radius:18px;padding:5px 16px;cursor:pointer}.vt.on{background:var(--bd);color:#fff}
+.box{background:var(--gh);border:2px solid var(--bh);border-radius:8px;padding:10px 14px;margin:10px 0}
+code,pre{background:var(--gh);border-radius:4px;padding:1px 5px;font-size:13px}pre{padding:8px;white-space:pre-wrap}
+.exp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.exp .karte{margin:0}
+ul.h li,ol.h li{margin:5px 0}
+</style>
+</head>
+<body>
+<div class="kopf"><h1>Prüfungs-Editor für Moodle-HTML-Abgaben</h1><p>Prüfung, Klassenarbeit oder Kurztest ohne KI erstellen: Aufgaben eingeben, Punkte prüfen, Moodle-HTML, Lehrerexemplar und Druckversion exportieren.</p></div>
+<div class="leiste">
+<button class="btn" data-a="neu">Neues Projekt</button>
+<button class="btn z" data-a="beispiel">Beispiel laden</button>
+<button class="btn z" data-a="oeffnen">Projekt öffnen (.json)</button>
+<button class="btn z" data-a="speichern">Projekt speichern (.json)</button>
+<span class="hint" id="saved">Änderungen werden automatisch in diesem Browser gesichert.</span>
+<input type="file" id="datei" accept=".json,application/json" hidden>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="layout"><main id="main"></main><aside class="check" id="checkbox"><div class="kk">Punkte- und Qualitäts-Check</div><div class="in" id="check"></div></aside></div>
+
+<footer style="border-top:2px solid var(--bh);padding:12px 24px;font-size:13px;color:#555;background:var(--gh)">Prüfungs-Editor für Moodle-HTML-Abgaben · © Herr-FR · Lizenz <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.de">CC BY-NC-ND 4.0</a> (keine kommerzielle Nutzung, keine Bearbeitung) · <a href="https://github.com/Herr-FR/Pr-fungs-Editor-f-r-Moodle-HTML-Abgaben">Quellcode und Anleitung auf GitHub</a></footer>
+<script>
+"use strict";
+const TPL=%%TEMPLATE_JSON%%;
+const MODUL=%%MODUL_JSON%%;
+const BEISPIEL=%%BEISPIEL_JSON%%;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plain=s=>String(s==null?"":s).replace(/\*\*(.+?)\*\*/g,"$1").replace(/\*(.+?)\*/g,"$1");
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>").replace(/\n/g,"<br>");
+function blk(s){const L=String(s||"").replace(/\r/g,"").split("\n");let out="",par=[],tab=[];
+  const fp=()=>{if(par.length){out+="<p>"+inl(par.join("\n"))+"</p>";par=[]}};
+  const ft=()=>{if(tab.length){out+="<table class='cfg'>"+tab.map((r,i)=>"<tr>"+r.map(c=>(i?"<td>":"<th>")+inl(c)+(i?"</td>":"</th>")).join("")+"</tr>").join("")+"</table>";tab=[]}};
+  L.forEach(l=>{const t=l.trim();if(t.startsWith("|")){fp();tab.push(t.replace(/^\||\|$/g,"").split("|").map(c=>c.trim()))}else if(!t){fp();ft()}else{ft();par.push(l)}});fp();ft();return out}
+const AFB={A:"I",B:"II",C:"III"},SOLL={A:30,B:50,C:20},OPS={A:["Nenne","Ordne zu","Kreuze an","Beschreibe","Gib an","Stelle dar"],B:["Erläutere","Erkläre","Berechne","Vergleiche","Analysiere","Wähle aus und begründe","Konfiguriere"],C:["Beurteile","Entwickle","Entwirf","Nimm Stellung","Optimiere","Begründe"]};
+const KIND={select:"Zuordnung (Dropdown)",radio:"Einfachauswahl (ein Kreuz)",text:"Kurzantwort (eine Zeile)",area:"Freitext (mehrere Zeilen)"};
+/* ---------- Daten ---------- */
+const rid=()=>Math.random().toString(36).slice(2,8);
+const leereVar=n=>({name:n,situation:"",kurz:"",aufgabeId:0,tasks:{A:[],B:[],C:[]}});
+const neuesProjekt=()=>({version:1,meta:{titel:"Kurztest: Mein Thema",untertitel:"Ausbildungsberuf · Klasse",dateiPrefix:"Kurztest_Mein_Thema",dauerMin:30,punkte:100,beruf:"",thema:"",hilfsmittel:"keine, sofern nicht anders vereinbart",raster:"ihk",keyPrefix:"test-"+rid(),zeitSchaetzung:"",
+  teile:{A:"Teil A: Grundlagen",B:"Teil B: Anwenden",C:"Teil C: Entwickeln und begründen"}},set:{modus:"ersetzen",textformat:"html",pdf:true,maxVerstoesse:0,pollS:20},varianten:[leereVar("A")]});
+let P=null,ui={tab:"rahmen",v:0};
+const KEY="pruefungs-editor-v1";
+function laden(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.meta&&o.varianten&&o.varianten.length)return o}}catch(e){}return neuesProjekt()}
+function sichern(){try{localStorage.setItem(KEY,JSON.stringify(P));$("#saved").textContent="Automatisch gesichert um "+new Date().toLocaleTimeString("de-DE")+" (nur in diesem Browser; zusätzlich als .json speichern)."}catch(e){$("#saved").textContent="Automatisches Sichern nicht möglich: bitte als .json speichern."}}
+const V=()=>P.varianten[Math.min(ui.v,P.varianten.length-1)];
+const ptsT=t=>t.parts.reduce((a,p)=>a+(+p.p||0),0);
+function sums(v){const s={A:0,B:0,C:0};["A","B","C"].forEach(g=>v.tasks[g].forEach(t=>s[g]+=ptsT(t)));return s}
+/* ---------- Prüfen ---------- */
+function probleme(v){const m=[];const s=sums(v),ges=s.A+s.B+s.C;
+  if(!ges)m.push("Noch keine Punkte vergeben.");
+  else{ if(ges!==+P.meta.punkte)m.push("Summe "+ges+" P. weicht von den Gesamtpunkten ("+P.meta.punkte+") ab.");
+    ["A","B","C"].forEach(g=>{const a=s[g]/ges*100;if(Math.abs(a-SOLL[g])>5)m.push("Teil "+g+" (AFB "+AFB[g]+"): "+a.toFixed(0)+" % statt "+SOLL[g]+" % (±5).")})}
+  if(!v.situation.trim())m.push("Handlungssituation fehlt.");
+  ["A","B","C"].forEach(g=>{if(!v.tasks[g].length)m.push("Teil "+g+" hat keine Aufgabe.");v.tasks[g].forEach((t,i)=>{const id=g+(i+1);
+    if(!t.title.trim())m.push(id+": Titel fehlt.");if(!t.op||!t.op.trim())m.push(id+": Operator fehlt.");if(!t.parts.length)m.push(id+": keine Teilaufgabe.");
+    t.parts.forEach((p,j)=>{const n=id+" Teil "+(j+1);
+      if(!(+p.p>0))m.push(n+": Punkte fehlen.");
+      if((p.kind==="select"||p.kind==="radio")){ if((p.options||[]).length<2)m.push(n+": mindestens 2 Optionen.");else if(!p.options.includes(p.sol))m.push(n+": richtige Antwort wählen.")}
+      else if(!(p.sol||"").trim())m.push(n+": Erwartung/Teilpunkte fehlen.");
+      if(p.kind!=="select"&&!(p.text||"").trim()&&!(t.intro||"").trim())m.push(n+": Aufgabentext fehlt.")})})});
+  return m}
+/* ---------- Oberfläche ---------- */
+const TABS=[["rahmen","1 Rahmen"],["aufgaben","2 Aufgaben"],["moodle","3 Moodle"],["export","4 Export"],["hilfe","Hilfe"]];
+function renderTabs(){$("#tabs").innerHTML=TABS.map(t=>`<button class="tab ${ui.tab===t[0]?"on":""}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join("")}
+const bind=(path,extra="")=>`data-b="${path}" ${extra}`;
+const inp=(label,path,o={})=>`<div><label class="f">${label}</label><input type="${o.num?"number":"text"}" ${o.num?'min="0" step="1"':""} value="${esc(get(path))}" ${bind(path,o.num?'data-t="num"':"")}>${o.hint?`<p class="hint">${o.hint}</p>`:""}</div>`;
+const area=(label,path,rows,hint,extra="")=>`<div><label class="f">${label}</label><textarea rows="${rows}" ${bind(path,extra)}>${esc(get(path))}</textarea>${hint?`<p class="hint">${hint}</p>`:""}</div>`;
+function get(path){return path.split(".").reduce((o,k)=>o==null?o:o[k],P)}
+function setv(el){const ks=el.dataset.b.split(".");let o=P;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];const k=ks[ks.length-1];let v=el.value;
+  const t=el.dataset.t;if(t==="num")v=Math.max(0,parseFloat(v)||0);else if(t==="lines")v=v.split("\n").map(x=>x.trim()).filter(Boolean);else if(t==="chk")v=el.checked;else if(t==="bool")v=v==="1";o[k]=v}
+function renderRahmen(){const M="meta.";return `<h2>Rahmendaten</h2>
+<div class="g2">${inp("Titel der Prüfung",M+"titel",{hint:"Erscheint als Überschrift im Formular."})}${inp("Untertitel",M+"untertitel",{hint:"z. B. Lernfeld, Beruf, Klasse."})}</div>
+<div class="g4">${inp("Dauer (Minuten)",M+"dauerMin",{num:1})}${inp("Gesamtpunkte",M+"punkte",{num:1})}
+<div><label class="f">Bewertungsraster</label><select ${bind(M+"raster")}><option value="ihk" ${P.meta.raster==="ihk"?"selected":""}>IHK-Schlüssel (100 P.)</option><option value="15" ${P.meta.raster==="15"?"selected":""}>15-Punkte-System</option></select></div>
+${inp("Dateiname (ohne Endung)",M+"dateiPrefix",{hint:"Nur Buchstaben, Ziffern, _ und -."})}</div>
+<div class="g2">${inp("Ausbildungsberuf / Klasse",M+"beruf")}${inp("Thema",M+"thema")}</div>
+<div class="g2">${inp("Erlaubte Hilfsmittel",M+"hilfsmittel")}${inp("Zeitbedarf-Einschätzung (Lehrerexemplar)",M+"zeitSchaetzung",{hint:"z. B. Teil A ca. 7 Min., Teil B ca. 13 Min., Teil C ca. 8 Min. Rechne ehrlich nach."})}</div>
+<h2 style="margin-top:18px">Überschriften der Teile</h2>
+<div class="g3" style="grid-template-columns:1fr 1fr 1fr">${inp("Teil A (Anforderungsbereich I, ca. 30 %)",M+"teile.A")}${inp("Teil B (Anforderungsbereich II, ca. 50 %)",M+"teile.B")}${inp("Teil C (Anforderungsbereich III, ca. 20 %)",M+"teile.C")}</div>
+<div class="box"><b>Anforderungsbereiche (AFB):</b> I = Wissen wiedergeben (Nenne, Ordne zu), II = Wissen anwenden (Erläutere, Berechne, Analysiere), III = beurteilen und entwickeln. Der Editor prüft rechts, ob die Punkte etwa 30/50/20 verteilt sind (Toleranz ±5 Prozentpunkte).</div>
+<p><button class="btn r k" data-a="neuerkey">Neuen Speicherschlüssel erzeugen</button> <span class="hint">Aktuell: <code>${esc(P.meta.keyPrefix)}</code>. Bei jeder neuen Prüfung ändern, sonst gilt im selben Browser „bereits abgegeben“.</span></p>`}
+function partUI(g,ti,t,pi,p){const b=`varianten.${ui.v}.tasks.${g}.${ti}.parts.${pi}.`;const sel=p.kind==="select"||p.kind==="radio";
+  const solfeld=sel?`<div><label class="f">Richtige Antwort</label><select ${bind(b+"sol")}><option value="">– bitte wählen –</option>${(p.options||[]).map(o=>`<option ${o===p.sol?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`:"";
+  return `<div class="part"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><b style="color:var(--bd)">Teil ${pi+1}: ${KIND[p.kind]}</b>
+<span><button class="btn z k" data-a="pup" data-g="${g}" data-t="${ti}" data-p="${pi}">↑</button> <button class="btn z k" data-a="pdown" data-g="${g}" data-t="${ti}" data-p="${pi}">↓</button> <button class="btn z k" data-a="pdup" data-g="${g}" data-t="${ti}" data-p="${pi}">Kopieren</button> <button class="btn r k" data-a="pdel" data-g="${g}" data-t="${ti}" data-p="${pi}">Löschen</button></span></div>
+<div class="g3"><div><label class="f">Aufgabentyp</label><select ${bind(b+"kind",'data-r="1"')}>${Object.keys(KIND).map(k=>`<option value="${k}" ${p.kind===k?"selected":""}>${KIND[k]}</option>`).join("")}</select></div>
+${inp(p.kind==="select"?"Begriff / Zeile (z. B. „Router“)":"Bezeichnung (z. B. „a)“)",b+"label")}${inp("Punkte",b+"p",{num:1})}</div>
+${p.kind==="select"?"":area("Aufgabentext / Frage",b+"text",2,"Fett: **Wort**, kursiv: *Wort*.")}
+${sel?`<div class="g2">${`<div><label class="f">Antwortoptionen (eine pro Zeile)</label><textarea rows="${p.kind==="radio"?4:3}" ${bind(b+"options",'data-t="lines" data-r="1"')}>${esc((p.options||[]).join("\n"))}</textarea>${p.kind==="select"?'<p class="hint">„bitte wählen“ wird automatisch ergänzt.</p>':""}</div>`}${solfeld}</div>`:""}
+${p.kind==="area"?`<div class="g4">${inp("Höhe des Antwortfelds (Zeilen)",b+"rows",{num:1})}</div>`:""}
+${sel?"":area("Erwartung und Teilpunkte (nur Lehrerexemplar)",b+"sol",3,"z. B. „Je Aspekt 1 P., max. 4 P.: …“. Bei AFB III Qualitätsmerkmale statt einer Musterlösung.")}</div>`}
+function taskUI(g,ti,t){const b=`varianten.${ui.v}.tasks.${g}.${ti}.`;const id=g+(ti+1);
+  return `<div class="karte"><div class="kk"><h3>${id}: ${esc(t.title)||"(ohne Titel)"} · ${ptsT(t)} P.</h3><span>
+<button class="btn z k" data-a="tup" data-g="${g}" data-t="${ti}">↑</button> <button class="btn z k" data-a="tdown" data-g="${g}" data-t="${ti}">↓</button> <button class="btn z k" data-a="tdup" data-g="${g}" data-t="${ti}">Kopieren</button> <button class="btn r k" data-a="tdel" data-g="${g}" data-t="${ti}">Löschen</button></span></div><div class="in">
+<div class="g3">${inp("Titel der Aufgabe",b+"title")}<div><label class="f">Operator (Arbeitsauftrag)</label><input type="text" list="ops${g}" value="${esc(t.op)}" ${bind(b+"op")}><datalist id="ops${g}">${OPS[g].map(o=>`<option>${o}</option>`).join("")}</datalist></div>${inp("Hinweis zur Punktvergabe",b+"note")}</div>
+${area("Einleitung / Material zur Aufgabe",b+"intro",3,"Absätze mit Leerzeile trennen. Tabellen: jede Zeile mit | beginnen, z. B. <code>| Einstellung | Wert |</code> (erste Zeile = Kopf). Fett: <code>**Wort**</code>.")}
+<h3 style="margin-top:12px">Teilaufgaben</h3>${t.parts.map((p,pi)=>partUI(g,ti,t,pi,p)).join("")||'<p class="hint">Noch keine Teilaufgabe.</p>'}
+<p>${Object.keys(KIND).map(k=>`<button class="btn z k" data-a="padd" data-g="${g}" data-t="${ti}" data-k="${k}">+ ${KIND[k]}</button>`).join(" ")}</p></div></div>`}
+function renderAufgaben(){const v=V(),vi=ui.v;
+  let h=`<div class="varbar"><b style="color:var(--bd)">Variante:</b>${P.varianten.map((x,i)=>`<button class="vt ${i===vi?"on":""}" data-a="var" data-v="${i}">${esc(x.name)}</button>`).join("")}
+<button class="btn z k" data-a="vadd">+ Neue Variante</button><button class="btn z k" data-a="vdup">Variante kopieren</button><button class="btn r k" data-a="vdel">Variante löschen</button></div>
+<div class="g2">${inp("Name der Variante",`varianten.${vi}.name`)}${inp("Kurzbeschreibung der Situation (Lehrerexemplar)",`varianten.${vi}.kurz`)}</div>
+${area("Handlungssituation (für die Lernenden)",`varianten.${vi}.situation`,6,"Fiktiver Betrieb und Auftrag, aus dem sich alle Aufgaben ergeben. Absätze mit Leerzeile trennen.")}`;
+  ["A","B","C"].forEach(g=>{const s=sums(v)[g];h+=`<div class="teilkopf"><span><b>${esc(P.meta.teile[g])}</b> <small>(AFB ${AFB[g]}, Soll ca. ${SOLL[g]} %) · ${v.tasks[g].length} Aufgabe(n) · ${s} P.</small></span><button class="btn z k" data-a="tadd" data-g="${g}">+ Aufgabe</button></div>`;
+    h+=v.tasks[g].map((t,ti)=>taskUI(g,ti,t)).join("")||`<p class="hint">Noch keine Aufgabe in Teil ${g}.</p>`});
+  return h}
+function renderMoodle(){const S="set.";return `<h2>Moodle-Einstellungen</h2>
+<div class="g2"><div><label class="f">Wenn Lernende erneut abgeben</label><select ${bind(S+"modus")}><option value="ersetzen" ${P.set.modus==="ersetzen"?"selected":""}>Ersetzen: neue Abgabe ersetzt die alte (Prüfung)</option><option value="anhaengen" ${P.set.modus==="anhaengen"?"selected":""}>Ergänzen: neuer Eintrag oben (Lernjournal, Check-in)</option></select></div>
+<div><label class="f">Textformat in Moodle</label><select ${bind(S+"textformat")}><option value="html" ${P.set.textformat==="html"?"selected":""}>HTML (Standard, sofort sauber lesbar)</option><option value="markdown" ${P.set.textformat==="markdown"?"selected":""}>Markdown</option></select></div></div>
+<div class="g2"><div><label class="f">PDF als Dateiabgabe</label><select ${bind(S+"pdf",'data-t="bool"')}><option value="1" ${P.set.pdf?"selected":""}>Ja, automatisch (Aufgabe braucht „Dateiabgaben“)</option><option value="0" ${!P.set.pdf?"selected":""}>Nein, nur Text</option></select></div>
+${inp("Fensterwechsel bis zur Zwangsabgabe",S+"maxVerstoesse",{num:1,hint:"0 = nur protokollieren (empfohlen). z. B. 3 = nach dem 3. Verstoß wird automatisch abgegeben."})}</div>
+${inp("Zusatzzeit alle … Sekunden abfragen",S+"pollS",{num:1,hint:"Standard 20. 0 = Zusatzzeit-Funktion aus."})}
+<h2 style="margin-top:18px">Moodle-Aufgaben-ID je Variante</h2>
+${P.varianten.map((x,i)=>inp("Variante "+esc(x.name)+": Zahl hinter id= in der Adresse der Aufgabe",`varianten.${i}.aufgabeId`,{num:1})).join("")}
+<p class="hint">Noch nicht bekannt? Auf 0 lassen: Die ID lässt sich später in der HTML-Datei im Block <code>window.MoodleAbgabe</code> bei <code>aufgabeId:0,</code> eintragen.</p>
+<div class="box"><b>In Moodle:</b> Aktivität „Aufgabe“ mit Abgabetyp „Texteingabe online“ (für PDF zusätzlich „Dateiabgaben“), „Abgabetaste muss gedrückt werden“ = <b>Nein</b>. Die HTML-Datei danach als Aktivität „Datei“ mit Anzeige „Öffnen“ hochladen. Jede Variante bekommt eine eigene Aufgabe.</div>`}
+function renderExport(){const exps=P.varianten.map((x,i)=>`<div class="karte"><div class="kk"><h3>Variante ${esc(x.name)}</h3></div><div class="in" style="display:grid;gap:7px">
+<button class="btn" data-a="ex-html" data-v="${i}">Schüler-HTML für Moodle</button>
+<button class="btn z" data-a="ex-prev" data-v="${i}">Vorschau im neuen Tab</button>
+<button class="btn z" data-a="ex-lehr" data-v="${i}">Lehrerexemplar (HTML)</button>
+<button class="btn z" data-a="ex-doc" data-v="${i}">Lehrerexemplar (Word .doc)</button>
+<button class="btn z" data-a="ex-lprint" data-v="${i}">Lehrerexemplar drucken / als PDF</button>
+<button class="btn z" data-a="ex-print" data-v="${i}">Druckversion für Lernende drucken / als PDF</button></div></div>`).join("");
+  return `<h2>Export</h2><p>Vor dem Export den Check rechts ansehen. Die <b>Vorschau</b> zeigt Aussehen und Sperre, die Abgabe funktioniert nur, wenn die Datei in Moodle als Aktivität „Datei“ geöffnet wird. Zum Speichern als PDF im Druckdialog „Als PDF speichern“ wählen und „Kopf- und Fußzeilen“ ausschalten.</p><div class="exp">${exps}</div>`}
+function renderHilfe(){return `<h2>Kurzanleitung</h2><ol class="h">
+<li><b>Rahmen:</b> Titel, Dauer, Gesamtpunkte (meist 100) und Raster festlegen.</li>
+<li><b>Aufgaben:</b> Je Variante eine <i>Handlungssituation</i> schreiben (fiktiver Betrieb, Auftrag). Dann Aufgaben anlegen: Teil A = Wissen wiedergeben (ca. 30 %), Teil B = anwenden (ca. 50 %), Teil C = beurteilen/entwickeln (ca. 20 %). Jede Aufgabe besteht aus Teilaufgaben mit Punkten und Erwartung.</li>
+<li><b>Check beobachten:</b> Rechts zeigt der Editor laufend Punkte je Teil, Prozentanteile und fehlende Angaben.</li>
+<li><b>Moodle:</b> Modus, PDF, Aufgaben-ID festlegen.</li>
+<li><b>Export:</b> Schüler-HTML (für Moodle), Lehrerexemplar (Erwartungshorizont, Notenschlüssel), Druckversion.</li>
+<li><b>Projekt speichern:</b> Mit „Projekt speichern (.json)“ sicherst du alles in einer Datei, die du später wieder öffnen oder an Kolleginnen und Kollegen weitergeben kannst.</li></ol>
+<h2>Aufgabentypen</h2><ul class="h"><li><b>Zuordnung (Dropdown):</b> pro Zeile ein Begriff und eine Auswahlliste (z. B. Gerät → Endgerät/Zwischengerät). Je Zeile ein Teil mit 1 Punkt.</li>
+<li><b>Einfachauswahl:</b> Frage mit mehreren Antworten, genau eine richtig.</li><li><b>Kurzantwort:</b> eine Zeile (Nennungen).</li><li><b>Freitext:</b> mehrzeilig (Erläutern, Begründen, Entwickeln).</li></ul>
+<h2>Schreibweisen</h2><pre>**fett**   *kursiv*   Leerzeile = neuer Absatz
+
+| Einstellung | Wert |
+| SSID | Mein-WLAN |</pre><p class="hint">Die Zeilen mit | werden als Tabelle dargestellt (erste Zeile = Kopfzeile).</p>
+<h2>Was das Formular in der Prüfung macht</h2><ul class="h"><li>Die Zeit startet erst mit Klick auf „Test starten“. Vollbild, Tab-/Fensterwechsel, Neuladen, Zurück, Kopieren und Einfügen sind gesperrt, solange die Zeit läuft.</li>
+<li>Wer das Fenster verlässt, sieht nur noch „Zurück zum Test“; die Zeit läuft weiter, der Vorfall steht mit Uhrzeit in der Abgabe.</li><li>Bei Zeitablauf wird automatisch abgegeben.</li>
+<li><b>Zusatzzeit während des Tests:</b> in der Moodle-Aufgabe unter Einstellungen → Beschreibung <code>[ZUSATZZEIT:10]</code> eintragen und speichern. Die Seiten holen den Wert alle 20 Sekunden ab. Der Wert ist die <i>Gesamtzugabe</i> (10 → 15 gibt 5 Minuten mehr), Verkleinern wirkt nicht, gilt für alle.</li></ul>
+<h2>Wie die Abgabe in Moodle ankommt</h2><p>Die Seite liegt in Moodle als Aktivität „Datei“ und nutzt die Anmeldung der Person. Beim Klick auf „Abgeben“ lädt sie die Bearbeitungsseite der Aufgabe, schreibt die Lösung als Text in das Feld „Texteingabe online“, sendet das Formular ab und prüft danach, ob die Abgabe gespeichert wurde. Optional lädt sie ein PDF als Datei hoch. Bei Fehlern steht „NICHT abgegeben“, die Eingaben bleiben erhalten.</p>
+<div class="box"><b>Grenzen:</b> Ein Browser kann Wechseln nicht verhindern, nur sperren, verdecken und protokollieren. Die Abgabe nutzt die normale Bearbeitungsseite von Moodle (keine offizielle Schnittstelle) und kann nach Moodle-Updates ausfallen. <b>Immer mit einem Schüler-Testkonto testen</b> (zweimal abgeben, PDF und Protokollzeile prüfen). Zustand und Startzeit liegen im Browser der Lernenden. Datenschutz: Lernende vorher über die Protokollierung informieren.</div>`}
+function render(){const y=window.scrollY;renderTabs();const t=ui.tab;$("#main").innerHTML=t==="rahmen"?renderRahmen():t==="aufgaben"?renderAufgaben():t==="moodle"?renderMoodle():t==="export"?renderExport():renderHilfe();window.scrollTo(0,y);check()}
+function check(){const v=V(),s=sums(v),ges=s.A+s.B+s.C,m=probleme(v);
+  const row=g=>{const a=ges?s[g]/ges*100:0,ok=ges&&Math.abs(a-SOLL[g])<=5;return `<tr><td>Teil ${g} (AFB ${AFB[g]})</td><td>${s[g]} P.</td><td>${a.toFixed(0)} %</td><td>${SOLL[g]} %</td><td class="${ok?"ok":"warn"}">${ok?"✓":"!"}</td></tr>`};
+  const mp=P.meta.dauerMin?(ges/P.meta.dauerMin).toFixed(1):"–";
+  $("#check").innerHTML=`<b>Variante ${esc(v.name)}</b><table><tr><th>Teil</th><th>Punkte</th><th>Ist</th><th>Soll</th><th></th></tr>${["A","B","C"].map(row).join("")}
+<tr><td><b>Summe</b></td><td><b>${ges} P.</b></td><td></td><td>${P.meta.punkte}</td><td class="${ges===+P.meta.punkte?"ok":"warn"}">${ges===+P.meta.punkte?"✓":"!"}</td></tr></table>
+<p class="hint">${mp} Punkte je Minute (${P.meta.dauerMin} Min.). Werte über 3 sind knapp kalkuliert: schnelle Formate (Zuordnung, Auswahl) nutzen oder die Dauer erhöhen.</p>
+${m.length?`<p class="warn" style="margin:8px 0 2px">${m.length} Hinweis(e):</p><ul class="msgs">${m.slice(0,14).map(x=>`<li>${esc(x)}</li>`).join("")}${m.length>14?`<li>… und ${m.length-14} weitere</li>`:""}</ul>`:`<p class="ok" style="margin:8px 0 0">Keine Hinweise: bereit zum Export.</p>`}`}
+/* ---------- Export: Schüler-HTML ---------- */
+function widget(tid,i,p){const L=esc(plain(p.label)),k=p.kind,tx=p.text?`<p class="tx">${inl(p.text)}</p>`:"";
+  if(k==="select"){const o=["bitte wählen"].concat(p.options||[]);return `<div class="zeile teil" data-l="${L}"><span>${inl(p.label)}</span><select aria-label="${L}">${o.map((x,j)=>`<option value="${j?esc(x):""}">${esc(x)}</option>`).join("")}</select></div>`}
+  if(k==="radio")return `<div class="teil" data-l="${esc(plain(p.label)+" "+plain(p.text))}"><p class="tx"><span class="tl">${inl(p.label)}</span> ${inl(p.text)}</p>${(p.options||[]).map(x=>`<label class="opt"><input type="radio" name="${tid}_${i}" value="${esc(x)}" data-v="${esc(x)}"> ${esc(x)}</label>`).join("")}</div>`;
+  if(k==="text")return `<div class="teil"${""} data-l="${L}"><p class="tx">${p.label?`<span class="tl">${inl(p.label)}</span> `:""}${inl(p.text)}</p><input type="text" aria-label="${L||"Antwort"}" autocomplete="off"></div>`;
+  return `<div class="teil" data-l="${L}"><p class="tx">${p.label?`<span class="tl">${inl(p.label)}</span> `:""}${inl(p.text)}</p><textarea rows="${Math.max(2,+p.rows||3)}" aria-label="${L||"Antwort"}"></textarea></div>`}
+function flat(v){return ["A","B","C"].flatMap(g=>v.tasks[g].map((t,i)=>({...t,id:g+(i+1),afb:AFB[g],p:ptsT(t)})))}
+const rep=(s,k,val)=>s.split(k).join(val);
+function studentHtml(v){const M=P.meta,S=P.set;let aufg="",last=null;
+  flat(v).forEach(t=>{if(t.id[0]!==last){last=t.id[0];aufg+="<h2>"+esc(M.teile[last])+"</h2>"}
+    const titel=t.id+" "+t.title;
+    aufg+=`<section class="karte aufgabe" data-t="${esc(titel+" ("+t.p+" P.)")}"><header><h3>${esc(titel)}</h3><span class="pt">${t.p} P.</span></header><div class="inhalt">${blk(t.intro)}${t.parts.map((p,i)=>widget(t.id,i,p)).join("")}</div></section>`});
+  let mod=MODUL.replace("aufgabeId:0,","aufgabeId:"+(parseInt(v.aufgabeId)||0)+",").replace('modus:"ersetzen"','modus:"'+(S.modus==="anhaengen"?"anhaengen":"ersetzen")+'"').replace('textformat:"html"','textformat:"'+(S.textformat==="markdown"?"markdown":"html")+'"').replace("pdf:true",S.pdf?"pdf:true":"pdf:false");
+  let r=TPL;const key=(M.keyPrefix||"test")+"-"+v.name;
+  const map={"%%DAUER%%":String(M.dauerMin),"%%PUNKTE%%":String(M.punkte),"%%TITEL%%":esc(M.titel),"%%UNTERTITEL%%":esc(M.untertitel),"%%KEYPREFIX%%":esc(M.keyPrefix||"test"),"%%DATEIPREFIX%%":esc(fname(M.dateiPrefix)),"%%V%%":esc(v.name)};
+  Object.keys(map).forEach(k=>r=rep(r,k,map[k]));
+  r=r.replace(/const MAX_VERSTOESSE=\d+;/,"const MAX_VERSTOESSE="+(parseInt(S.maxVerstoesse)||0)+";").replace(/const ZUSATZ_POLL_S=\d+;/,"const ZUSATZ_POLL_S="+(parseInt(S.pollS)||0)+";");
+  r=rep(r,"%%SITUATION%%",blk(v.situation));r=rep(r,"%%AUFGABEN%%",aufg);r=rep(r,"%%MODUL%%",mod);return r}
+const fname=s=>String(s||"Pruefung").replace(/[^\wÄÖÜäöüß.-]+/g,"_");
+/* ---------- Export: Druckversion ---------- */
+const CSS_PRINT=`@page{size:A4;margin:16mm 16mm 18mm 16mm}*{box-sizing:border-box}body{font-family:Roboto,Arial,sans-serif;font-size:10.5pt;line-height:1.25;color:#1A1A1A;margin:0}
+.kopf{background:linear-gradient(120deg,#1E87C8,#14508C);color:#fff;padding:12px 16px;border-bottom:5px solid #B9DCF5;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kopf h1{margin:0 0 3px;font-size:19pt}.kopf p{margin:0;font-size:9.5pt}
+.felder{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:12px 0}.felder div{border-bottom:1.5px solid #14508C;padding-top:12px;font-size:8.5pt;color:#14508C;font-weight:700}
+.sit{background:#FFFBF6;border:1.5px solid #944261;border-radius:6px;padding:8px 12px;margin:8px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sit p{margin:3px 0}.sit b.t{color:#944261}
+.info{background:#F0F0F0;border-radius:6px;padding:6px 12px;font-size:9.5pt;margin:8px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h2{color:#14508C;font-size:14pt;margin:16px 0 6px;break-after:avoid}h2.neu{break-before:page}
+.aufg{break-inside:avoid;border:1.5px solid #B9DCF5;border-radius:6px;margin:8px 0;padding:0 0 4px}.aufg header{background:#F0F0F0;border-bottom:1.5px solid #B9DCF5;padding:5px 10px;display:flex;justify-content:space-between;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.aufg h3{margin:0;font-size:11pt;color:#14508C}.pt{font-weight:700;color:#14508C;white-space:nowrap}.aufg .intro{margin:6px 10px}.aufg .intro p{margin:3px 0}.teil{margin:6px 10px;break-inside:avoid}.teil p{margin:0 0 3px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;border-bottom:.5px solid #ddd;padding:3px 0}.lab{flex:1 1 40%}.opts{display:flex;gap:14px;flex-wrap:wrap}.opt{white-space:nowrap}
+i.k{display:inline-block;width:3.2mm;height:3.2mm;border:1.2px solid #14508C;margin-right:5px;vertical-align:-1px}.rad{margin:2px 0 2px 14px}.line{flex:3 1 60%;border-bottom:1px solid #888;height:7mm}
+.lines{background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(8mm - 1px),#9aa 8mm);background-size:100% 8mm;margin-top:1mm}.pp{color:#14508C;font-size:9pt}
+table.cfg{border-collapse:collapse;width:100%;margin:4px 0}table.cfg th{background:#14508C;color:#fff;text-align:left;padding:3px 7px;-webkit-print-color-adjust:exact;print-color-adjust:exact}table.cfg td{border:1px solid #B9DCF5;padding:3px 7px}
+table.erg{border-collapse:collapse;width:100%;margin-top:14px;break-inside:avoid}table.erg td,table.erg th{border:1px solid #14508C;padding:6px 8px;height:9mm}table.erg th{background:#14508C;color:#fff;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}`;
+function printPart(tid,i,p){const k=p.kind,box=t=>`<span class="opt"><i class="k"></i>${esc(t)}</span>`;
+  if(k==="select")return `<div class="teil row"><span class="lab">${inl(p.label)}</span><span class="opts">${(p.options||[]).map(box).join("")}</span></div>`;
+  if(k==="radio")return `<div class="teil"><p><b>${inl(p.label)}</b> ${inl(p.text)}</p>${(p.options||[]).map(o=>`<div class="rad"><i class="k"></i>${esc(o)}</div>`).join("")}</div>`;
+  if(k==="text")return `<div class="teil row"><span class="lab"><b>${inl(p.label)}</b> ${inl(p.text)}</span><span class="line"></span></div>`;
+  const n=(+p.p||0)>=15?15:Math.max(2,Math.min(+p.rows||3,10),Math.round(+p.p||2));
+  return `<div class="teil"><p>${p.label?`<b>${inl(p.label)}</b> `:""}${inl(p.text)} <span class="pp">(${+p.p||0} P.)</span></p><div class="lines" style="height:${n*8}mm"></div></div>`}
+function printHtml(v){const M=P.meta;let body="",last=null;const T=flat(v);
+  T.forEach(t=>{const g=t.id[0];if(g!==last){last=g;body+=`<h2 class="${g==="C"?"neu":""}">${esc(M.teile[g])}</h2>`}
+    body+=`<section class="aufg"><header><h3>${esc(t.id+" "+t.title)}</h3><span class="pt">___ / ${t.p} P.</span></header><div class="intro">${blk(t.intro)}</div>${t.parts.map((p,i)=>printPart(t.id,i,p)).join("")}</section>`});
+  const s=sums(v);const erg=["A","B","C"].map(g=>`<tr><td>${esc(M.teile[g])}</td><td>${s[g]}</td><td></td></tr>`).join("");
+  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${esc(M.titel)} – Variante ${esc(v.name)} (Druck)</title><style>${CSS_PRINT}</style></head><body>
+<div class="kopf"><h1>${esc(M.titel)} – Variante ${esc(v.name)}</h1><p>${esc(M.untertitel)} · ${M.dauerMin} Minuten · ${M.punkte} Punkte</p></div>
+<div class="felder"><div>Name</div><div>Klasse</div><div>Datum</div><div>Punkte / Note</div></div>
+<div class="info"><b>Hinweise:</b> Bearbeitungszeit ${M.dauerMin} Minuten. Hilfsmittel: ${esc(M.hilfsmittel)}. Schreibe leserlich in die vorgesehenen Felder. Kreuze bei Zuordnungen genau ein Kästchen an.</div>
+<div class="sit"><b class="t">Deine Situation</b>${blk(v.situation)}</div>${body}
+<table class="erg"><tr><th>Auswertung (Lehrkraft)</th><th>Max.</th><th>Erreicht</th></tr>${erg}<tr><td><b>Gesamt</b></td><td><b>${s.A+s.B+s.C}</b></td><td></td></tr></table></body></html>`}
+/* ---------- Export: Lehrerexemplar ---------- */
+function raster(tot){if(P.meta.raster==="15"){const L=[[15,95],[14,90],[13,85],[12,80],[11,75],[10,70],[9,65],[8,60],[7,55],[6,50],[5,45],[4,40],[3,33],[2,27],[1,20]];
+    return `<table><tr><th>Notenpunkte</th><th>ab Prozent</th><th>ab Punkten (von ${tot})</th></tr>`+L.map(([n,p])=>`<tr><td>${n}</td><td>${p} %</td><td>${(Math.ceil(p/100*tot*2)/2).toString().replace(".",",")}</td></tr>`).join("")+`<tr><td>0</td><td>unter 20 %</td><td>unter ${(Math.ceil(.2*tot*2)/2).toString().replace(".",",")}</td></tr></table>`}
+  const f=x=>Math.round(tot*x/100);const L=[["sehr gut (1)",92,100],["gut (2)",81,91],["befriedigend (3)",67,80],["ausreichend (4)",50,66],["mangelhaft (5)",30,49],["ungenügend (6)",0,29]];
+  return `<table><tr><th>Punkte (bezogen auf 100)</th><th>Note</th></tr>`+L.map(r=>`<tr><td>${r[2]}–${r[1]}</td><td>${r[0]}</td></tr>`).join("")+`</table>`+(tot!==100?`<p class="hint">Gesamtpunkte ${tot}: Die Grenzen gelten prozentual, umrechnen (z. B. 50 % = ${tot/2} P.).</p>`:"")}
+const LCSS=`body{font-family:Arial,sans-serif;font-size:10.5pt;line-height:1.3;color:#1A1A1A;margin:0 auto;max-width:190mm;padding:8mm}@page{size:A4;margin:16mm}
+h1{color:#14508C;font-size:20pt;margin:0 0 4px}h2{color:#14508C;font-size:14pt;margin:20px 0 6px;border-bottom:2px solid #B9DCF5}h3{color:#14508C;font-size:11.5pt;margin:14px 0 4px;break-after:avoid}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px}th{background:#14508C;color:#fff;text-align:left;padding:5px 7px;font-size:9.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}td{border:1px solid #B9DCF5;padding:5px 7px;vertical-align:top;font-size:9.5pt}tr:nth-child(even) td{background:#F0F0F0}tr{break-inside:avoid}
+.sub{color:#944261;font-weight:bold;font-size:12pt;margin:0 0 10px}.ok{color:#1d7a3d;font-weight:bold}.warn{color:#944261;font-weight:bold}.hint{color:#555;font-size:9pt}.logo{float:right;color:#14508C;font-weight:bold}`;
+function lehrerHtml(v,doc){const M=P.meta,T=flat(v),s=sums(v),tot=s.A+s.B+s.C,nA=v.tasks.A.length,nB=v.tasks.B.length,nC=v.tasks.C.length;
+  const pct=g=>tot?(s[g]/tot*100).toFixed(0):0,okA=g=>tot&&Math.abs(s[g]/tot*100-SOLL[g])<=5;
+  const ueb=T.map(t=>`<tr><td>${t.id}</td><td>${esc(t.title)}</td><td>${t.afb}</td><td>${esc(t.op)}</td><td>${t.p}</td></tr>`).join("");
+  const eh=T.map(t=>`<h3>${t.id} ${esc(t.title)} (AFB ${t.afb}, ${t.p} P.)</h3><p class="hint">Operator: ${esc(t.op)}${t.note?". "+esc(t.note):""}</p><table><tr><th style="width:9%">Teil</th><th style="width:9%">Punkte</th><th>Erwartung</th></tr>${t.parts.map((p,i)=>{const k=p.kind;
+      const e=k==="select"?`${inl(p.label)} → <b>${esc(p.sol)}</b>`:k==="radio"?`Aufgabe: ${inl(plain(p.text))}<br>Richtig: <b>${esc(p.sol)}</b>`:`${p.text?"Aufgabe: "+inl(plain(p.text))+"<br>":""}${inl(p.sol)}`;
+      return `<tr><td>${i+1}${p.label&&k!=="select"?" ("+esc(plain(p.label))+")":""}</td><td>${+p.p||0}</td><td>${e}</td></tr>`}).join("")}</table>`).join("");
+  const nd=Math.ceil(.92*tot)-(s.A+s.B);
+  const q=[["AFB-Anteile 30/50/20 (±5 %)",`Ist: I ${pct("A")} %, II ${pct("B")} %, III ${pct("C")} %`,okA("A")&&okA("B")&&okA("C")],
+    ["Punktsumme",`${T.map(t=>t.p).join(" + ")} = ${tot} Punkte (Ziel ${M.punkte})`,tot===+M.punkte],
+    ["Bestehensgrenze (50 %) nicht allein mit AFB I erreichbar",`AFB I maximal ${s.A} P. ${s.A<tot*.5?"<":"≥"} ${tot*.5} P.`,s.A<tot*.5],
+    ["Note 1 nur mit AFB III erreichbar",`AFB I+II maximal ${s.A+s.B} P.; für 92 % (${Math.ceil(.92*tot)} P.) sind mindestens ${Math.max(0,nd)} P. aus AFB III nötig`,nd>0],
+    ["Zeitbedarf",`${esc(M.zeitSchaetzung)||"Keine Einschätzung eingetragen"} (${tot} P. in ${M.dauerMin} Min. = ${(tot/M.dauerMin).toFixed(1)} P./Min.)`,!!M.zeitSchaetzung]];
+  const qt=`<table><tr><th>Prüfpunkt</th><th>Ergebnis</th><th></th></tr>${q.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${r[2]?"ok":"warn"}">${r[2]?"erfüllt":"prüfen"}</td></tr>`).join("")}</table>`;
+  return `<!DOCTYPE html><html lang="de" ${doc?'xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"':""}><head><meta charset="utf-8"><title>${esc(M.titel)} Lehrerexemplar ${esc(v.name)}</title><style>${LCSS}</style></head><body>
+<div class="logo">[LOGO]</div><h1>${esc(M.titel)}, Variante ${esc(v.name)}</h1><p class="sub">Lehrerexemplar mit Erwartungshorizont und Notenschlüssel</p>
+<table><tr><td style="width:28%"><b>Ausbildungsberuf</b></td><td>${esc(M.beruf)}</td></tr><tr><td><b>Thema</b></td><td>${esc(M.thema)}</td></tr><tr><td><b>Form / Dauer</b></td><td>${esc(M.titel)}, Variante ${esc(v.name)}, ${M.dauerMin} Minuten, Einzelarbeit, Abgabe als HTML-Formular in Moodle mit Zeit- und Fokussperre</td></tr>
+<tr><td><b>Gesamtpunkte / Raster</b></td><td>${M.punkte} Punkte, ${M.raster==="15"?"15-Punkte-System":"IHK-Schlüssel"}. Aufbau: ${nA} Aufgaben in Teil A, ${nB} in Teil B, ${nC} in Teil C</td></tr><tr><td><b>Hilfsmittel</b></td><td>${esc(M.hilfsmittel)}</td></tr><tr><td><b>Handlungssituation</b></td><td>${esc(v.kurz||v.situation.slice(0,200))}</td></tr></table>
+<h2>1 Übersicht</h2><table><tr><th>Aufgabe</th><th>Thema</th><th>AFB</th><th>Operator</th><th>Punkte</th></tr>${ueb}</table>
+<table><tr><th>Anforderungsbereich</th><th>Punkte</th><th>Ist</th><th>Soll</th></tr>${["A","B","C"].map(g=>`<tr><td>${AFB[g]} (${esc(M.teile[g])})</td><td>${s[g]}</td><td>${pct(g)} %</td><td>${SOLL[g]} %</td></tr>`).join("")}<tr><td><b>Summe</b></td><td><b>${tot}</b></td><td>100 %</td><td>100 %</td></tr></table>
+<h2>2 Erwartungshorizont</h2><p class="hint">Gleichwertige, fachlich richtige Lösungen werden akzeptiert. Folgefehler werden nicht doppelt bestraft. Bei AFB III gibt es keine einzig richtige Lösung, bewertet werden die genannten Qualitätsmerkmale.</p>${eh}
+<h2>3 Notenschlüssel</h2>${raster(tot)}<h2>4 Qualitätscheck</h2>${qt}
+<h2>5 Hinweise zur Zeit- und Fokussperre</h2><ul><li>Der Test startet erst nach Klick auf „Test starten“ im Vollbild. Die Startzeit wird im Browser gespeichert, Neuladen setzt die Zeit nicht zurück.</li><li>Solange die Zeit läuft, sind Tab-/Fensterwechsel, Neuladen, Zurück, Kopieren, Einfügen und Kontextmenü gesperrt. Wer Fenster oder Vollbild verlässt, sieht nur „Zurück zum Test“, die Zeit läuft weiter, der Vorfall steht mit Uhrzeit in der Abgabe (Zeile „Fensterwechsel / Vollbild verlassen“).</li><li>Ein Browser kann das Wechseln technisch nicht verhindern, nur sperren, verdecken und protokollieren; die Protokollzeile ist der Nachweis.</li><li>Zusatzzeit während des Tests: in der Moodle-Aufgabe unter Einstellungen → Beschreibung <code>[ZUSATZZEIT:10]</code> eintragen und speichern. Der Wert ist die Gesamtzugabe (10 → 15 gibt 5 Minuten mehr), Verkleinern wirkt nicht, gilt für alle.</li><li>Bei Zeitablauf wird der Stand automatisch abgegeben.</li></ul></body></html>`}
+/* ---------- Download / Aktionen ---------- */
+function dl(name,mime,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function oeffne(text,druck){const u=URL.createObjectURL(new Blob([text],{type:"text/html;charset=utf-8"}));const w=window.open(u,"_blank");if(!w){alert("Das Pop-up wurde blockiert. Bitte Pop-ups für diese Seite erlauben.");return}if(druck)w.addEventListener("load",()=>setTimeout(()=>w.print(),400))}
+function vorExport(v){const m=probleme(v);return !m.length||confirm("Der Check meldet "+m.length+" Hinweis(e), z. B.:\n\n• "+m.slice(0,5).join("\n• ")+"\n\nTrotzdem exportieren?")}
+const mv=(arr,i,d)=>{const j=i+d;if(j<0||j>=arr.length)return false;[arr[i],arr[j]]=[arr[j],arr[i]];return true};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const NEUPART=k=>({kind:k,label:"",text:"",options:k==="select"?["Option 1","Option 2"]:k==="radio"?["Antwort 1","Antwort 2","Antwort 3","Antwort 4"]:undefined,sol:"",p:k==="select"?1:k==="radio"?2:k==="text"?1:4,rows:3});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,d=b.dataset,v=V();let re=true;
+  const tl=()=>v.tasks[d.g],pl=()=>v.tasks[d.g][+d.t].parts;
+  switch(a){
+    case"tab":ui.tab=d.v;break;
+    case"var":ui.v=+d.v;break;
+    case"vadd":{const n=String.fromCharCode(65+P.varianten.length);P.varianten.push(leereVar(n));ui.v=P.varianten.length-1;break}
+    case"vdup":{const c=clone(v);c.name=String.fromCharCode(65+P.varianten.length);P.varianten.push(c);ui.v=P.varianten.length-1;break}
+    case"vdel":if(P.varianten.length<2){alert("Mindestens eine Variante ist nötig.");re=false}else if(confirm("Variante "+v.name+" wirklich löschen?")){P.varianten.splice(ui.v,1);ui.v=0}else re=false;break;
+    case"tadd":tl().push({title:"",op:"",intro:"",note:"",parts:[]});break;
+    case"tdel":if(confirm("Aufgabe wirklich löschen?"))tl().splice(+d.t,1);else re=false;break;
+    case"tup":mv(tl(),+d.t,-1);break;case"tdown":mv(tl(),+d.t,1);break;
+    case"tdup":tl().splice(+d.t+1,0,clone(tl()[+d.t]));break;
+    case"padd":{const np=NEUPART(d.k),arr=pl();const prev=[...arr].reverse().find(x=>x.kind===d.k&&d.k==="select");if(prev){np.options=[...prev.options]}arr.push(np);break}
+    case"pdel":pl().splice(+d.p,1);break;
+    case"pup":mv(pl(),+d.p,-1);break;case"pdown":mv(pl(),+d.p,1);break;
+    case"pdup":pl().splice(+d.p+1,0,clone(pl()[+d.p]));break;
+    case"neu":if(confirm("Neues, leeres Projekt beginnen? Nicht gespeicherte Änderungen gehen verloren (vorher als .json speichern).")){P=neuesProjekt();ui={tab:"rahmen",v:0}}else re=false;break;
+    case"beispiel":if(confirm("Das Beispiel (Kurztest Networking Basics, Varianten A und B) ersetzt das aktuelle Projekt. Fortfahren?")){P=clone(BEISPIEL);P.meta.keyPrefix="test-"+rid();ui={tab:"aufgaben",v:0}}else re=false;break;
+    case"oeffnen":$("#datei").click();re=false;break;
+    case"speichern":dl(fname(P.meta.dateiPrefix)+"_Projekt.json","application/json",JSON.stringify(P,null,1));re=false;break;
+    case"neuerkey":P.meta.keyPrefix="test-"+rid();break;
+    case"ex-html":re=false;if(vorExport(P.varianten[+d.v]))dl(fname(P.meta.dateiPrefix)+"_Moodle_"+fname(P.varianten[+d.v].name)+".html","text/html;charset=utf-8",studentHtml(P.varianten[+d.v]));break;
+    case"ex-prev":re=false;oeffne(studentHtml(P.varianten[+d.v]),false);break;
+    case"ex-lehr":re=false;dl(fname(P.meta.dateiPrefix)+"_Lehrerexemplar_"+fname(P.varianten[+d.v].name)+".html","text/html;charset=utf-8",lehrerHtml(P.varianten[+d.v],false));break;
+    case"ex-doc":re=false;dl(fname(P.meta.dateiPrefix)+"_Lehrerexemplar_"+fname(P.varianten[+d.v].name)+".doc","application/msword",lehrerHtml(P.varianten[+d.v],true));break;
+    case"ex-lprint":re=false;oeffne(lehrerHtml(P.varianten[+d.v],false),true);break;
+    case"ex-print":re=false;oeffne(printHtml(P.varianten[+d.v]),true);break;
+    default:re=false}
+  if(re){sichern();render()}});
+function eingabe(e){const el=e.target;if(!el.dataset||!el.dataset.b)return;setv(el);
+  if(el.dataset.b.endsWith(".kind")){const ks=el.dataset.b.split(".");let o=P;ks.slice(0,-1).forEach(k=>o=o[k]);if((o.kind==="select"||o.kind==="radio")&&!(o.options&&o.options.length))o.options=o.kind==="select"?["Option 1","Option 2"]:["Antwort 1","Antwort 2","Antwort 3","Antwort 4"];if(o.kind==="area"&&!o.rows)o.rows=3}
+  sichern();if(e.type==="change"&&el.dataset.r)render();else check()}
+document.addEventListener("input",eingabe);document.addEventListener("change",eingabe);
+$("#datei").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.meta||!o.varianten||!o.varianten.length)throw 0;P=o;ui={tab:"aufgaben",v:0};sichern();render()}catch(x){alert("Diese Datei ist kein gültiges Projekt (.json aus diesem Editor).")}};r.readAsText(f);e.target.value=""});
+P=laden();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<div id="abgabe-meldung" role="status" hidden style="margin-top:16px;padding:12px;border:2px solid #B9DCF5;border-radius:8px;background:#F0F0F0"></div>
+<script>
+/* MOODLE-ABGABE v1 */
+(function(){
+"use strict";
+const CFG=window.MoodleAbgabe={
+  aufgabeId:0,               // Zahl hinter id= der Moodle-Aufgabe
+  modus:"ersetzen",          // "ersetzen" oder "anhaengen" (Ergänzen): Wert beim Erstellen immer vom Ersteller erfragen
+  textformat:"html",         // Format des Texts in Moodle: "html" (Standard) oder "markdown" (Moodle-Format 4)
+  titel:document.title,      // Überschrift der Abgabe
+  knopf:"#abgeben",          // Selektor des Abgabe-Knopfs
+  meldung:"#abgabe-meldung", // Selektor des Meldungsfelds
+  bereich:"body",            // Bereich, aus dem Eingaben gesammelt werden
+  sammle:null,               // optional: ()=>HTML-String mit der Lösung (für Eigenbau-Aufgaben)
+  pflicht:null,              // optional: ()=>Fehlertext oder "" (eigene Prüfung vor dem Abgeben)
+  nachErfolg:null,           // optional: ()=>{} z. B. PDF-Knopf zeigen
+  pdf:true,                  // true: Ist in der Aufgabe „Dateiabgaben“ aktiv, wird zusätzlich ein PDF hochgeladen (sonst still übersprungen)
+  pdfName:"",                // Dateiname ohne .pdf (Standard: titel)
+  pdfRepoId:"",pdfCtxId:""   // nur nötig, falls die automatische Erkennung der Upload-Parameter scheitert
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function melde(t,fehler){const m=$(CFG.meldung);if(!m)return alert(t);m.hidden=false;m.textContent=t;m.style.borderColor=fehler?"#944261":"#B9DCF5";m.style.color=fehler?"#944261":"inherit";m.style.fontWeight=fehler?"700":"400"}
+function basis(){const i=location.pathname.indexOf("/pluginfile.php");
+  if(i<0)throw new Error("Die Seite wurde nicht aus Moodle heraus geöffnet (Aktivität „Datei“ verwenden).");
+  return location.origin+location.pathname.slice(0,i)}
+function beschriftung(el){
+  if(el.id){const l=document.querySelector('label[for="'+CSS.escape(el.id)+'"]');if(l)return l.textContent.trim()}
+  const a=el.getAttribute("aria-label");if(a)return a;
+  const l=el.closest("label");if(l)return l.textContent.trim();
+  const fs=el.closest("fieldset");const lg=fs&&fs.querySelector("legend");if(lg)return lg.textContent.trim();
+  return el.name||el.id||"Eingabe"}
+function sammleAuto(){
+  const wurzel=$(CFG.bereich)||document.body, gruppen=new Map();
+  wurzel.querySelectorAll("input,textarea,select").forEach(el=>{
+    if(el.disabled||["button","submit","reset","file","hidden","image","password"].includes(el.type))return;
+    if(el.closest(CFG.meldung))return;
+    const k=(el.type==="radio"||el.type==="checkbox")?(el.name||el.id):(el.id||el.name||gruppen.size);
+    const g=gruppen.get(k)||{frage:null,werte:[]};gruppen.set(k,g);
+    if(el.type==="radio"||el.type==="checkbox"){
+      const lg=el.closest("fieldset")&&el.closest("fieldset").querySelector("legend");
+      g.frage=lg?lg.textContent.trim():(el.name||beschriftung(el));
+      if(el.checked)g.werte.push(beschriftung(el)||el.value)}
+    else if(el.tagName==="SELECT"){g.frage=beschriftung(el);g.werte.push([...el.selectedOptions].map(o=>o.textContent.trim()).join(", "))}
+    else{g.frage=beschriftung(el);if(el.value.trim())g.werte.push(el.value.trim())}
+  });
+  return [...gruppen.values()].map(g=>"<p><strong>"+esc(g.frage)+"</strong><br>"+(g.werte.length?g.werte.map(w=>esc(w).replace(/\n/g,"<br>")).join("<br>"):"–")+"</p>").join("")}
+async function holeFormular(){
+  const r=await fetch(basis()+"/mod/assign/view.php?id="+CFG.aufgabeId+"&action=editsubmission",{credentials:"same-origin",cache:"no-store"});
+  if(!r.ok)throw new Error("Moodle antwortet mit Fehler "+r.status+".");
+  const txt=await r.text(),doc=new DOMParser().parseFromString(txt,"text/html");
+  const feld=doc.querySelector('textarea[name="onlinetext_editor[text]"]');
+  const fm=doc.querySelector('input[name="files_filemanager"]');
+  const form=(feld||fm)&&(feld||fm).closest("form");
+  if(!form)throw new Error("Die Aufgabe lässt sich nicht bearbeiten (nicht angemeldet, gesperrt, weder „Texteingabe online“ noch „Dateiabgaben“ aktiviert oder falsche ID).");
+  return {form,feld,fm,txt}}
+/* PDF ohne Bibliothek: A4, Helvetica, Text aus dem Lösungs-HTML (kein Logo, einfaches Layout) */
+function pdfBauen(titel,stempel,html){
+  const W=595.28,H=841.89,R=56,B=64,FS=10.5,BLAU="0.078 0.314 0.549",TXT="0.102 0.102 0.102";
+  const cv=document.createElement("canvas").getContext("2d");
+  const breite=(s,b,gr)=>{cv.font=(b?"bold ":"")+"100px Arial,Helvetica,sans-serif";return cv.measureText(s).width/100*gr*1.03};
+  const WIN={8211:150,8212:151,8222:132,8220:147,8221:148,8216:145,8217:146,8226:149,8364:128,8230:133};
+  const enc=s=>{let o="";for(const ch of String(s)){let c=ch.codePointAt(0);if(WIN[c])c=WIN[c];else if(c<32)c=32;else if((c>126&&c<160)||c>255)c=63;o+=String.fromCharCode(c)}return o};
+  const kl=s=>enc(s).replace(/[\\()]/g,"\\$&");
+  const doc=new DOMParser().parseFromString(html,"text/html"),bl=[];
+  function zeilen(n,bold,cur,res){n.childNodes.forEach(c=>{
+    if(c.nodeType===3)cur.push({b:bold,s:c.textContent.replace(/\s+/g," ")});
+    else if(c.nodeName==="BR")res.push(cur.splice(0));
+    else if(c.nodeType===1)zeilen(c,bold||/^(STRONG|B|H[1-6]|TH)$/.test(c.nodeName),cur,res)})}
+  function absatz(n,art,pre){const res=[],cur=pre?[{b:false,s:pre}]:[];zeilen(n,art==="h",cur,res);res.push(cur);bl.push({art,z:res.filter(z=>z.length)})}
+  [...doc.body.children].forEach((n,i)=>{const t=n.nodeName;
+    if(t==="HR")return;
+    if(/^H[1-6]$/.test(t)){if(i)absatz(n,"h")}
+    else if(t==="UL"||t==="OL")n.querySelectorAll("li").forEach(li=>absatz(li,"li","• "));
+    else if(t==="TABLE")n.querySelectorAll("tr").forEach(tr=>absatz({childNodes:[...tr.children].flatMap((c,k)=>k?[document.createTextNode("  |  "),c]:[c])},"p"));
+    else absatz(n,"p")});
+  const seiten=[];let sp,y;
+  const txt=(x,yy,s,b,gr,f)=>sp.push("BT /F"+(b?2:1)+" "+gr+" Tf "+f+" rg "+x.toFixed(2)+" "+yy.toFixed(2)+" Td ("+kl(s)+") Tj ET");
+  function neu(){sp=[];seiten.push(sp);
+    if(seiten.length===1){sp.push(BLAU+" rg 0 "+(H-78)+" "+W+" 78 re f","0.725 0.863 0.961 rg 0 "+(H-84)+" "+W+" 6 re f");
+      let g=17;while(g>11&&breite(titel,true,g)>W-2*R)g--;txt(R,H-40,titel,true,g,"1 1 1");txt(R,H-60,"abgegeben am "+stempel,false,9,"1 1 1");y=H-84-30}
+    else y=H-56}
+  neu();
+  bl.forEach(b=>{const h=b.art==="h",gr=h?12.5:FS,lh=gr*1.3,f=h?BLAU:TXT,sw=breite(" ",false,gr),max=W-2*R;
+    y-=h?8:4;
+    b.z.forEach(z=>{let ws=[];z.forEach(sg=>sg.s.split(" ").forEach(w=>{if(w)ws.push({w,b:sg.b,bw:breite(w,sg.b,gr)})}));
+      let zl=[],bx=0;
+      const flush=()=>{if(!zl.length)return;if(y-lh<B)neu();let cx=R;zl.forEach(t=>{txt(cx,y-gr,t.w,t.b,gr,f);cx+=t.bw+sw});y-=lh;zl=[];bx=0};
+      ws.forEach(t=>{if(zl.length&&bx+sw+t.bw>max)flush();bx+=(zl.length?sw:0)+t.bw;zl.push(t)});flush()})});
+  seiten.forEach((s,i)=>{sp=s;txt(W-R-60,30,"Seite "+(i+1)+" von "+seiten.length,false,8,"0.4 0.4 0.4")});
+  const n=seiten.length,o=[null];
+  o[1]="<</Type/Catalog/Pages 2 0 R>>";
+  o[2]="<</Type/Pages/Kids["+seiten.map((_,i)=>(5+2*i)+" 0 R").join(" ")+"]/Count "+n+">>";
+  o[3]="<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>";
+  o[4]="<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>";
+  seiten.forEach((s,i)=>{const c=s.join("\n");
+    o[5+2*i]="<</Type/Page/Parent 2 0 R/MediaBox[0 0 "+W+" "+H+"]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents "+(6+2*i)+" 0 R>>";
+    o[6+2*i]="<</Length "+c.length+">>\nstream\n"+c+"\nendstream"});
+  let out="%PDF-1.4\n";const off=[];
+  for(let i=1;i<o.length;i++){off[i]=out.length;out+=i+" 0 obj\n"+o[i]+"\nendobj\n"}
+  const xr=out.length;
+  out+="xref\n0 "+o.length+"\n0000000000 65535 f \n"+off.slice(1).map(v=>String(v).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<</Size "+o.length+"/Root 1 0 R>>\nstartxref\n"+xr+"\n%%EOF";
+  return new Blob([Uint8Array.from(out,ch=>ch.charCodeAt(0))],{type:"application/pdf"})}
+function uploadInfo(f){
+  const sk=(f.form.querySelector('input[name="sesskey"]')||{}).value,t=f.txt;
+  const cid=(t.match(/"client_id":"([0-9a-zA-Z]+)"/)||[])[1];
+  const ctx=CFG.pdfCtxId||(t.match(/"context":\{"id":"?(\d+)/)||t.match(/"contextid":"?(\d+)/)||[])[1];
+  let rid=CFG.pdfRepoId;
+  if(!rid){const i=t.indexOf('"type":"upload"');if(i>=0){const a=Math.max(0,i-300),s=t.slice(a,i+300),re=/"id":"?(\d+)"?/g;let m,bd=1e9;while((m=re.exec(s))){const d=Math.abs(m.index-(i-a));if(d<bd){bd=d;rid=m[1]}}}}
+  if(!sk||!cid||!ctx||!rid)throw new Error("Upload-Parameter nicht gefunden ("+[!sk&&"sesskey",!cid&&"client_id",!ctx&&"ctx_id",!rid&&"repo_id"].filter(Boolean).join(", ")+")");
+  return {sk,cid,ctx,rid}}
+async function draft(f,aktion,extra){const u=uploadInfo(f);
+  const r=await fetch(basis()+"/repository/draftfiles_ajax.php",{method:"POST",credentials:"same-origin",body:new URLSearchParams(Object.assign({action:aktion,sesskey:u.sk,itemid:f.fm.value,client_id:u.cid,filepath:"/"},extra||{}))});
+  if(!r.ok)throw new Error("Fehler "+r.status);return r.json()}
+const pdfListe=async f=>((await draft(f,"list")).list||[]).map(x=>x.filename);
+async function pdfHochladen(f,blob,name){
+  const u=uploadInfo(f);
+  if(CFG.modus!=="anhaengen"){try{if((await pdfListe(f)).includes(name))await draft(f,"delete",{filename:name})}catch(e){}}
+  const fd=new FormData();fd.append("repo_upload_file",blob,name);
+  Object.entries({title:name,author:"",license:"unknown",itemid:f.fm.value,repo_id:u.rid,p:"",page:"",env:"filemanager",sesskey:u.sk,client_id:u.cid,maxbytes:"-1",areamaxbytes:"-1",ctx_id:u.ctx,savepath:"/",overwrite:"1"}).forEach(([k,v])=>fd.append(k,v));
+  const r=await fetch(basis()+"/repository/repository_ajax.php?action=upload",{method:"POST",credentials:"same-origin",body:fd});
+  if(!r.ok)throw new Error("Fehler "+r.status);
+  const j=await r.json();
+  if(j.error||j.errorcode||j.event==="fileexists")throw new Error(j.error||j.errorcode||"Datei mit gleichem Namen existiert schon");}
+/* HTML der Lösung -> Markdown (Überschriften, fett/kursiv, Listen, Tabellen, Zeilenumbrüche; Sonderzeichen werden maskiert) */
+function htmlZuMd(html){
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const m=s=>s.replace(/[\\`*_\[\]|]/g,"\\$&").replace(/</g,"&lt;");
+  const inl=n=>[...n.childNodes].map(c=>c.nodeType===3?m(c.textContent.replace(/\s+/g," ")):c.nodeName==="BR"?"  \n":/^(STRONG|B)$/.test(c.nodeName)?"**"+inl(c).trim()+"**":/^(EM|I)$/.test(c.nodeName)?"_"+inl(c).trim()+"_":c.nodeType===1?inl(c):"").join("");
+  const blk=n=>{const t=n.nodeName;
+    if(/^H[1-6]$/.test(t))return "#".repeat(+t[1])+" "+inl(n).trim();
+    if(t==="UL"||t==="OL")return [...n.children].map((li,i)=>(t==="OL"?(i+1)+". ":"- ")+inl(li).trim()).join("\n");
+    if(t==="TABLE"){const z=[...n.querySelectorAll("tr")].map(tr=>"| "+[...tr.children].map(c=>inl(c).trim().replace(/\n/g," ")).join(" | ")+" |");
+      if(!z.length)return "";z.splice(1,0,"|"+" --- |".repeat(n.querySelector("tr").children.length));return z.join("\n")}
+    if(t==="HR")return "---";
+    return inl(n).trim().replace(/^(\s*)([#>+-]|\d+\.)(\s)/gm,"$1\\$2$3")};
+  return [...doc.body.children].map(blk).filter(Boolean).join("\n\n")+"\n"}
+async function abgeben(){
+  if(!CFG.aufgabeId)throw new Error("Noch nicht eingerichtet (Aufgaben-ID fehlt). Bitte Lehrkraft informieren.");
+  const stempel=new Date().toLocaleString("de-DE");
+  const loesung=(CFG.sammle?CFG.sammle():sammleAuto());
+  const html="<h4>"+esc(CFG.titel)+" (abgegeben am "+stempel+")</h4>"+loesung+"<hr>";
+  const f=await holeFormular(),{form,feld}=f;
+  const pdfName=(CFG.pdfName||CFG.titel).replace(/[^\wÄÖÜäöüß.-]+/g,"_")+(CFG.modus==="anhaengen"?"_"+new Date().toISOString().slice(0,16).replace(/\D/g,""):"")+".pdf";
+  let warn="",pdfOk=false;
+  if(CFG.pdf&&f.fm){try{await pdfHochladen(f,pdfBauen(CFG.titel,stempel,html),pdfName);pdfOk=true}catch(e){warn="das PDF wurde NICHT hochgeladen ("+e.message+").";if(!feld)throw new Error(warn)}}
+  const d=new URLSearchParams();
+  form.querySelectorAll("input,select,textarea").forEach(el=>{
+    if(!el.name||el.disabled||["submit","button","reset","file","image"].includes(el.type))return;
+    if(["checkbox","radio"].includes(el.type)&&!el.checked)return;
+    d.append(el.name,el.value)});
+  const md=CFG.textformat==="markdown";
+  if(feld){const neu=md?htmlZuMd(html):html;d.set("onlinetext_editor[text]",CFG.modus==="anhaengen"?neu+(md?"\n":"")+feld.value:neu);d.set("onlinetext_editor[format]",md?"4":"1")}
+  d.set("submitbutton","1");
+  const r=await fetch(new URL(form.getAttribute("action")||"view.php",basis()+"/mod/assign/"),{method:"POST",credentials:"same-origin",body:d});
+  if(!r.ok)throw new Error("Speichern fehlgeschlagen (Fehler "+r.status+").");
+  const v=await holeFormular();
+  if(feld&&!v.feld.value.includes("abgegeben am "+stempel))throw new Error("Moodle hat die Abgabe nicht übernommen.");
+  let pdf=false;
+  if(pdfOk){try{pdf=(await pdfListe(v)).includes(pdfName)}catch(e){}
+    if(!pdf){if(!feld)throw new Error("Das PDF ist in Moodle nicht angekommen.");warn="das PDF ist in Moodle nicht angekommen."}}
+  return {warn,pdf}
+}
+function start(){
+  const k=$(CFG.knopf);if(!k)return console.error("MoodleAbgabe: Knopf "+CFG.knopf+" nicht gefunden");
+  k.addEventListener("click",async ev=>{
+    ev.preventDefault();
+    const f=CFG.pflicht&&CFG.pflicht();if(f)return melde(f,true);
+    k.disabled=true;melde("Deine Abgabe wird gespeichert …");
+    try{const a=await abgeben();melde(a.warn?"Text abgegeben, aber "+a.warn+" Bitte Lehrkraft informieren oder PDF selbst hochladen.":"Abgegeben. Deine Lösung steht jetzt in Moodle"+(a.pdf?" (auch als PDF-Datei).":"."),!!a.warn);if(CFG.nachErfolg)CFG.nachErfolg()}
+    catch(e){melde("NICHT abgegeben: "+e.message+" Deine Eingaben bleiben stehen.",true);k.disabled=false}
+  });
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+</script>

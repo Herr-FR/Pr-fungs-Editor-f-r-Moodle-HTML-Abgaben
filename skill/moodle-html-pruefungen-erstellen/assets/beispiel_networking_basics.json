@@ -1,0 +1,977 @@
+{
+ "meta": {
+  "titel": "Kurztest: Networking Basics",
+  "dateiPrefix": "Kurztest_Networking_Basics",
+  "untertitel": "Module 1–4 · Kaufleute für IT-Systemmanagement / Digitalisierungsmanagement",
+  "dauerMin": 30,
+  "punkte": 100,
+  "keyPrefix": "nb-kurztest-ksm-kdm-v1",
+  "beruf": "Kaufleute für IT-Systemmanagement (KSM) und Digitalisierungsmanagement (KDM)",
+  "thema": "Networking Basics, Modul 1 bis 4",
+  "hilfsmittel": "keine, sofern nicht anders vereinbart",
+  "teile": {
+   "A": "Teil A: Grundlagen",
+   "B": "Teil B: Anwenden",
+   "C": "Teil C: Entwickeln und begründen"
+  },
+  "situationKurz": {
+   "A": "Nordlicht Marketing GmbH (fiktiv) zieht um und wächst von 8 auf 25 Mitarbeitende.",
+   "B": "Steuerkanzlei Weber & Partner (fiktiv) bezieht neue Räume und wächst von 6 auf 15 Mitarbeitende."
+  },
+  "zeitSchaetzung": "Richtwert: Teil A ca. 7 Min., Teil B (vier Aufgaben) ca. 13 Min., Teil C (eine große Aufgabe) ca. 8 Min., Namen/Lesen ca. 2 Min. = ca. 30 Min. Das ist knapp kalkuliert."
+ },
+ "varianten": {
+  "A": {
+   "situation": "Die <strong>Nordlicht Marketing GmbH</strong> (Hannover, 8 Mitarbeitende) zieht in ein neues Büro und soll in den nächsten 12 Monaten auf <strong>25 Mitarbeitende</strong> wachsen. Bisher gibt jeder Rechner Ordner für die anderen frei, der Router stammt aus einem Privathaushalt und läuft noch mit Werkseinstellungen. Du bist Auszubildende/r im IT-Systemhaus „Netz &amp; Co.“ und unterstützt die Einrichtung. Geschäftsführerin <strong>Frau Lindner</strong> wünscht: eine zentrale Dateiablage, ein sicheres WLAN für Team <em>und</em> Gäste, einen schnellen Internetzugang und die Einbindung der Smartphones. Löse die folgenden Aufgaben, um Frau Lindner fachlich gut zu beraten.",
+   "tasks": [
+    {
+     "id": "A1",
+     "afb": "I",
+     "op": "Ordne zu",
+     "title": "Geräte einordnen",
+     "intro": "Frau Lindner fragt, welche Geräte im Büronetz Endgeräte sind und welche Daten weiterleiten.",
+     "parts": [
+      {
+       "kind": "select",
+       "label": "Notebook",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Endgerät"
+      },
+      {
+       "kind": "select",
+       "label": "Switch",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Zwischengerät"
+      },
+      {
+       "kind": "select",
+       "label": "Netzwerkdrucker",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Endgerät"
+      },
+      {
+       "kind": "select",
+       "label": "WLAN-Access-Point",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Zwischengerät"
+      },
+      {
+       "kind": "select",
+       "label": "IP-Telefon",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Endgerät"
+      },
+      {
+       "kind": "select",
+       "label": "Router",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Zwischengerät"
+      }
+     ],
+     "note": "Je richtige Zuordnung 1 P.",
+     "p": 6
+    },
+    {
+     "id": "A2",
+     "afb": "I",
+     "op": "Ordne zu",
+     "title": "Funktechniken",
+     "intro": "Welche Funktechnik steckt hinter dem jeweiligen Einsatz?",
+     "parts": [
+      {
+       "kind": "select",
+       "label": "Bezahlen, indem das Smartphone wenige Zentimeter an das Kassenterminal gehalten wird",
+       "options": [
+        "bitte wählen",
+        "GPS",
+        "Bluetooth",
+        "NFC",
+        "Wi-Fi"
+       ],
+       "p": 1,
+       "sol": "NFC"
+      },
+      {
+       "kind": "select",
+       "label": "Das Smartphone berechnet seinen Standort über Satelliten",
+       "options": [
+        "bitte wählen",
+        "GPS",
+        "Bluetooth",
+        "NFC",
+        "Wi-Fi"
+       ],
+       "p": 1,
+       "sol": "GPS"
+      },
+      {
+       "kind": "select",
+       "label": "Kabelloses Headset am Smartphone",
+       "options": [
+        "bitte wählen",
+        "GPS",
+        "Bluetooth",
+        "NFC",
+        "Wi-Fi"
+       ],
+       "p": 1,
+       "sol": "Bluetooth"
+      },
+      {
+       "kind": "select",
+       "label": "Notebook verbindet sich über einen Access Point mit dem Firmennetz und dem Internet",
+       "options": [
+        "bitte wählen",
+        "GPS",
+        "Bluetooth",
+        "NFC",
+        "Wi-Fi"
+       ],
+       "p": 1,
+       "sol": "Wi-Fi"
+      }
+     ],
+     "note": "Je richtige Zuordnung 1 P.",
+     "p": 4
+    },
+    {
+     "id": "A3",
+     "afb": "I",
+     "op": "Kreuze an",
+     "title": "Grundbegriffe",
+     "intro": "Kreuze jeweils die richtige Antwort an.",
+     "parts": [
+      {
+       "kind": "radio",
+       "label": "a)",
+       "text": "Wie viele Bits hat ein ASCII-Zeichen (ein Byte)?",
+       "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+       ],
+       "p": 2,
+       "sol": "8"
+      },
+      {
+       "kind": "radio",
+       "label": "b)",
+       "text": "1 Gbps entspricht …",
+       "options": [
+        "100 Mbps",
+        "1.000 Mbps",
+        "10.000 Mbps",
+        "1.000.000 Mbps"
+       ],
+       "p": 2,
+       "sol": "1.000 Mbps"
+      },
+      {
+       "kind": "radio",
+       "label": "c)",
+       "text": "Die Bandbreite eines Mediums ist …",
+       "options": [
+        "die Datenmenge, die theoretisch pro Sekunde übertragen werden kann",
+        "die tatsächlich gemessene Übertragungsgeschwindigkeit",
+        "die Zeit, die ein Datenpaket zum Ziel braucht",
+        "die Anzahl der angeschlossenen Geräte"
+       ],
+       "p": 2,
+       "sol": "die Datenmenge, die theoretisch pro Sekunde übertragen werden kann"
+      },
+      {
+       "kind": "radio",
+       "label": "d)",
+       "text": "Das Kabel- oder DSL-Modem wird am Router angeschlossen am …",
+       "options": [
+        "LAN-Port",
+        "Internet-Port",
+        "WLAN-Antennenanschluss",
+        "Reset-Taster"
+       ],
+       "p": 2,
+       "sol": "Internet-Port"
+      },
+      {
+       "kind": "radio",
+       "label": "e)",
+       "text": "Die SSID ist …",
+       "options": [
+        "der Name des WLANs",
+        "das WLAN-Passwort",
+        "die IP-Adresse des Routers",
+        "die Art der Verschlüsselung"
+       ],
+       "p": 2,
+       "sol": "der Name des WLANs"
+      }
+     ],
+     "note": "Je richtige Antwort 2 P.",
+     "p": 10
+    },
+    {
+     "id": "A4",
+     "afb": "I",
+     "op": "Nenne",
+     "title": "Peer-to-Peer-Netz",
+     "intro": "Bisher arbeitet Nordlicht als Peer-to-Peer-Netz (P2P).",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "a)",
+       "text": "Nenne <strong>einen Vorteil</strong> eines P2P-Netzes.",
+       "p": 2,
+       "sol": "Einer von: einfach einzurichten, weniger komplex, geringe Kosten (kein dedizierter Server nötig), für einfache Aufgaben wie Dateien übertragen/Drucker teilen geeignet. 2 P. bei klarer Aussage, 1 P. bei ungenauer.",
+       "rows": 2
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Nenne <strong>einen Nachteil</strong> eines P2P-Netzes.",
+       "p": 2,
+       "sol": "Einer von: keine zentrale Verwaltung, geringere Sicherheit, nicht skalierbar, Geräte sind Client und Server gleichzeitig und werden langsamer. 2 P. bei klarer Aussage, 1 P. bei ungenauer.",
+       "rows": 2
+      }
+     ],
+     "p": 4
+    },
+    {
+     "id": "A5",
+     "afb": "I",
+     "op": "Nenne",
+     "title": "Internetanschluss",
+     "intro": "Nenne <strong>drei</strong> Möglichkeiten, ein Netz über einen Internetanbieter (ISP) mit dem Internet zu verbinden.",
+     "parts": [
+      {
+       "kind": "text",
+       "label": "1)",
+       "text": "",
+       "p": 1,
+       "sol": "Kabel (Koax), DSL, Mobilfunk (Cellular), Satellit, Einwahl über Telefonleitung (Dial-up); Glasfaser (FTTH) als sinnvolle Ergänzung ebenfalls akzeptieren. Je 1 P., keine Doppelung."
+      },
+      {
+       "kind": "text",
+       "label": "2)",
+       "text": "",
+       "p": 1,
+       "sol": "Kabel (Koax), DSL, Mobilfunk (Cellular), Satellit, Einwahl über Telefonleitung (Dial-up); Glasfaser (FTTH) als sinnvolle Ergänzung ebenfalls akzeptieren. Je 1 P., keine Doppelung."
+      },
+      {
+       "kind": "text",
+       "label": "3)",
+       "text": "",
+       "p": 1,
+       "sol": "Kabel (Koax), DSL, Mobilfunk (Cellular), Satellit, Einwahl über Telefonleitung (Dial-up); Glasfaser (FTTH) als sinnvolle Ergänzung ebenfalls akzeptieren. Je 1 P., keine Doppelung."
+      }
+     ],
+     "p": 3
+    },
+    {
+     "id": "A6",
+     "afb": "I",
+     "op": "Nenne",
+     "title": "Signalarten",
+     "intro": "Daten werden als Bits über Medien übertragen. Nenne die <strong>drei</strong> üblichen Signalarten in Netzwerken.",
+     "parts": [
+      {
+       "kind": "text",
+       "label": "1)",
+       "text": "",
+       "p": 1,
+       "sol": "Elektrische Signale (Pulse auf Kupferkabel)"
+      },
+      {
+       "kind": "text",
+       "label": "2)",
+       "text": "",
+       "p": 1,
+       "sol": "Optische Signale (Lichtimpulse, Glasfaser)"
+      },
+      {
+       "kind": "text",
+       "label": "3)",
+       "text": "",
+       "p": 1,
+       "sol": "Drahtlose Signale (Funk/Mikrowellen/Infrarot)"
+      }
+     ],
+     "note": "Reihenfolge beliebig.",
+     "p": 3
+    },
+    {
+     "id": "B1",
+     "afb": "II",
+     "op": "Erläutere",
+     "title": "Server statt P2P",
+     "intro": "Ein Teammitglied meint, die Freigaben auf den Einzelrechnern reichten auch für 25 Personen.",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "Grund 1",
+       "text": "Erläutere einen Grund, warum bei Nordlicht ein <strong>zentraler Dateiserver</strong> sinnvoller ist als Freigaben auf einzelnen Rechnern. Beziehe dich auf die Situation.",
+       "p": 5,
+       "sol": "2 P. Grund genannt, 3 P. Erläuterung mit Situationsbezug. Mögliche Gründe: zentrale Verwaltung/Datensicherung, bessere Sicherheit/Zugriffsrechte, Skalierbarkeit bei 25 Mitarbeitenden, Rechner müssen nicht als Server eingeschaltet bleiben und werden nicht langsamer, hohe Anzahl an Anfragen.",
+       "rows": 4
+      },
+      {
+       "kind": "area",
+       "label": "Grund 2",
+       "text": "Erläutere einen <strong>zweiten, anderen</strong> Grund.",
+       "p": 5,
+       "sol": "Wie Grund 1 (2 P. + 3 P.), anderer Aspekt. Doppelung nur einmal werten.",
+       "rows": 4
+      }
+     ],
+     "p": 10
+    },
+    {
+     "id": "B2",
+     "afb": "II",
+     "op": "Wähle aus und begründe / Erkläre",
+     "title": "Internetanschluss für zwei Standorte",
+     "intro": "Nordlicht hat die <strong>Zentrale in Hannover</strong> (Kabelanschluss verfügbar) und eine <strong>ländliche Außenstelle</strong>, die rund 6 km von der Vermittlungsstelle entfernt liegt und kein Kabelnetz hat.",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "a)",
+       "text": "Wähle für die Zentrale eine Anschlussart und begründe deine Wahl.",
+       "p": 4,
+       "sol": "1 P. sinnvolle Anschlussart (z. B. Kabel; auch DSL/Glasfaser mit Begründung), 3 P. Begründung (hohe Bandbreite, immer verbunden, verfügbar, passt zum Wachstum).",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Wähle für die Außenstelle eine Anschlussart und begründe deine Wahl.",
+       "p": 4,
+       "sol": "1 P. sinnvolle Anschlussart (DSL mit Hinweis auf geringere Geschwindigkeit bei Entfernung, Mobilfunk 4G/5G oder Satellit), 3 P. Begründung mit Bezug zur Entfernung/zum fehlenden Kabelnetz; Kosten- und Bandbreitenaspekt anerkennen.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "c)",
+       "text": "Ein Mitarbeiter will das Kabelmodem direkt an seinen Rechner anschließen und auf den Router verzichten. Erkläre, warum ein Router nötig ist.",
+       "p": 4,
+       "sol": "Je Aspekt 1 P., max. 4 P.: Schutz/Sicherheit der Geräte im Netz; Vergabe von IP-Adressen; eingebauter Switch für mehrere kabelgebundene Geräte; Access Point für WLAN-Geräte.",
+       "rows": 4
+      }
+     ],
+     "p": 12
+    },
+    {
+     "id": "B3",
+     "afb": "II",
+     "op": "Analysiere / Erläutere",
+     "title": "WLAN-Konfiguration prüfen",
+     "intro": "Der Router bei Nordlicht ist aktuell so eingestellt:<table class='cfg'><tr><th>Einstellung</th><th>Aktueller Wert</th></tr><tr><td>Netzwerkname (SSID)</td><td>Nordlicht-Netgear-R7000</td></tr><tr><td>SSID-Broadcast</td><td>aktiviert</td></tr><tr><td>Netzwerkmodus</td><td>nur 802.11n</td></tr><tr><td>Verschlüsselung</td><td>keine (offenes WLAN)</td></tr><tr><td>Gastzugang</td><td>nicht eingerichtet, Gäste nutzen das Firmen-WLAN</td></tr></table><p>Im Lager arbeitet ein älterer Barcode-Scanner, der nur 802.11b/g unterstützt und sich aktuell nicht verbinden lässt.</p>",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "Schwachstelle 1",
+       "text": "Nenne eine Schwachstelle oder ein Problem der Konfiguration und gib die passende Korrektur an.",
+       "p": 3,
+       "sol": "Je Schwachstelle 3 P. (1 P. Schwachstelle, 2 P. passende Korrektur). Vier mögliche, jede nur einmal wertbar: (1) Gerätemodell im Netzwerknamen, Korrektur: neutraler SSID-Name; (2) keine Verschlüsselung, Korrektur: WPA2 oder höher mit starkem Passwort; (3) nur 802.11n, Scanner (b/g) kann nicht verbinden, Korrektur: gemischter Modus/Legacy-Modus; (4) kein Gastnetz, Korrektur: Gast-SSID mit Zugriff nur aufs Internet.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "Schwachstelle 2",
+       "text": "Nenne eine weitere, andere Schwachstelle mit passender Korrektur.",
+       "p": 3,
+       "sol": "Je Schwachstelle 3 P. (1 P. Schwachstelle, 2 P. passende Korrektur). Vier mögliche, jede nur einmal wertbar: (1) Gerätemodell im Netzwerknamen, Korrektur: neutraler SSID-Name; (2) keine Verschlüsselung, Korrektur: WPA2 oder höher mit starkem Passwort; (3) nur 802.11n, Scanner (b/g) kann nicht verbinden, Korrektur: gemischter Modus/Legacy-Modus; (4) kein Gastnetz, Korrektur: Gast-SSID mit Zugriff nur aufs Internet.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "Schwachstelle 3",
+       "text": "Nenne eine weitere, andere Schwachstelle mit passender Korrektur.",
+       "p": 3,
+       "sol": "Je Schwachstelle 3 P. (1 P. Schwachstelle, 2 P. passende Korrektur). Vier mögliche, jede nur einmal wertbar: (1) Gerätemodell im Netzwerknamen, Korrektur: neutraler SSID-Name; (2) keine Verschlüsselung, Korrektur: WPA2 oder höher mit starkem Passwort; (3) nur 802.11n, Scanner (b/g) kann nicht verbinden, Korrektur: gemischter Modus/Legacy-Modus; (4) kein Gastnetz, Korrektur: Gast-SSID mit Zugriff nur aufs Internet.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "Schwachstelle 4",
+       "text": "Nenne eine weitere, andere Schwachstelle mit passender Korrektur.",
+       "p": 3,
+       "sol": "Je Schwachstelle 3 P. (1 P. Schwachstelle, 2 P. passende Korrektur). Vier mögliche, jede nur einmal wertbar: (1) Gerätemodell im Netzwerknamen, Korrektur: neutraler SSID-Name; (2) keine Verschlüsselung, Korrektur: WPA2 oder höher mit starkem Passwort; (3) nur 802.11n, Scanner (b/g) kann nicht verbinden, Korrektur: gemischter Modus/Legacy-Modus; (4) kein Gastnetz, Korrektur: Gast-SSID mit Zugriff nur aufs Internet.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Ein Kollege schlägt vor, den SSID-Broadcast auszuschalten, dann sei das WLAN sicher. Erläutere, warum das nicht ausreicht und was stattdessen Schutz bietet.",
+       "p": 4,
+       "sol": "2 P.: Ausschalten verhindert den unbefugten Zugriff nicht (SSID lässt sich trotzdem ermitteln, Geräte müssen den Namen manuell eingeben); 2 P.: nur Verschlüsselung (WPA2 oder höher) beschränkt den Zugriff; legitime Geräte finden das Netz schlechter.",
+       "rows": 3
+      }
+     ],
+     "p": 16
+    },
+    {
+     "id": "B4",
+     "afb": "II",
+     "op": "Erkläre / Beschreibe",
+     "title": "Smartphones im Netz",
+     "intro": "Die Smartphones der Mitarbeitenden sollen im Büro und unterwegs zuverlässig online sein.",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "a)",
+       "text": "Erkläre, welche Verbindung ein Smartphone im Büro bevorzugt und was passiert, wenn es die WLAN-Reichweite verlässt.",
+       "p": 3,
+       "sol": "1 P.: nutzt bevorzugt ein verfügbares WLAN (Verbindung und IP-Adresse möglich); 2 P.: ohne WLAN Wechsel auf Mobilfunkdaten (falls eingerichtet), meist ohne dass der Nutzer es merkt, Verbindung bleibt bestehen.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Nenne zwei Vorteile der WLAN-Nutzung gegenüber Mobilfunkdaten und erkläre sie kurz.",
+       "p": 4,
+       "sol": "Je 2 P. (1 P. Vorteil, 1 P. Erklärung): Datenvolumen des Mobilfunktarifs wird nicht verbraucht; geringerer Stromverbrauch der WLAN-Funkeinheit, Akku wird geschont.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "c)",
+       "text": "Beschreibe drei Schritte, um ein Bluetooth-Headset mit einem Smartphone zu koppeln.",
+       "p": 3,
+       "sol": "Je 1 P., drei von: Bluetooth am Smartphone einschalten; Headset in den sichtbaren Modus (discoverable) versetzen; nach Geräten suchen und Headset auswählen; PIN/Passkey eingeben.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "d)",
+       "text": "Nenne zwei Vorsichtsmaßnahmen, wenn Mitarbeitende in einem öffentlichen WLAN arbeiten.",
+       "p": 2,
+       "sol": "Je 1 P., zwei von: keine Zugangsdaten/Passwörter unverschlüsselt (Klartext) senden; VPN bei sensiblen Daten; nur verschlüsselte Verbindungen nutzen.",
+       "rows": 2
+      }
+     ],
+     "p": 12
+    },
+    {
+     "id": "C1",
+     "afb": "III",
+     "op": "Entwickle / Begründe",
+     "title": "Netzwerkkonzept für Nordlicht",
+     "intro": "Nordlicht wächst auf 25 Mitarbeitende und braucht außerdem WLAN für Gäste, Netzwerkdrucker, einen Smart-TV im Besprechungsraum und Überwachungskameras.",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "",
+       "text": "<strong>Entwickle</strong> ein Netzwerkkonzept. Beschreibe den Aufbau (kabelgebunden/WLAN), den Internetanschluss, den Umgang mit Gästen und die Absicherung. <strong>Begründe</strong> deine Entscheidungen mit Bezug zur Situation und wäge dabei mindestens eine Alternative ab.",
+       "p": 20,
+       "sol": "Keine einzig richtige Lösung. Qualitätsmerkmale: (6 P.) schlüssiger Aufbau mit passenden Komponenten (Router mit Switch/Access Point, ggf. weitere Access Points, zentrale Dateiablage, Kabel für ortsfeste Geräte wie Drucker/Kameras, WLAN für mobile Geräte); (4 P.) begründete Anschlussart; (6 P.) Gastnetz getrennt mit Zugriff nur aufs Internet und Absicherung (WPA2 oder höher, kein Modellname in der SSID, starkes Passwort, ggf. MAC-Filter); (4 P.) Begründungen mit Bezug zu Wachstum/Situation (Skalierbarkeit) und Abwägung einer Alternative.",
+       "rows": 12
+      }
+     ],
+     "p": 20
+    }
+   ]
+  },
+  "B": {
+   "situation": "Die <strong>Steuerkanzlei Weber &amp; Partner</strong> (Hannover, 6 Mitarbeitende) bezieht neue Büroräume und soll bis nächstes Jahr auf <strong>15 Mitarbeitende</strong> wachsen. Die Kanzlei verarbeitet vertrauliche Mandantendaten. Bisher teilen alle Rechner Ordner untereinander, das WLAN ist ein Router vom Mobilfunkanbieter mit Standardeinstellungen. Du bist Auszubildende/r im IT-Systemhaus „Digital &amp; Partner“ und unterstützt die Einrichtung. Kanzleileiter <strong>Herr Weber</strong> wünscht: eine zentrale Ablage für Mandantenakten, E-Mail für alle, ein sicheres WLAN für Team <em>und</em> Mandantenbesuch, einen schnellen Internetzugang und die Anbindung der Smartphones. Berate ihn mit deinen Antworten fachlich gut.",
+   "tasks": [
+    {
+     "id": "A1",
+     "afb": "I",
+     "op": "Ordne zu",
+     "title": "Geräte einordnen",
+     "intro": "Herr Weber fragt, welche Geräte im Büronetz Endgeräte sind und welche Daten weiterleiten.",
+     "parts": [
+      {
+       "kind": "select",
+       "label": "Desktop-PC",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Endgerät"
+      },
+      {
+       "kind": "select",
+       "label": "Router",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Zwischengerät"
+      },
+      {
+       "kind": "select",
+       "label": "Smart-TV",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Endgerät"
+      },
+      {
+       "kind": "select",
+       "label": "Switch",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Zwischengerät"
+      },
+      {
+       "kind": "select",
+       "label": "Überwachungskamera",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Endgerät"
+      },
+      {
+       "kind": "select",
+       "label": "WLAN-Access-Point",
+       "options": [
+        "bitte wählen",
+        "Endgerät",
+        "Zwischengerät"
+       ],
+       "p": 1,
+       "sol": "Zwischengerät"
+      }
+     ],
+     "note": "Je richtige Zuordnung 1 P.",
+     "p": 6
+    },
+    {
+     "id": "A2",
+     "afb": "I",
+     "op": "Ordne zu",
+     "title": "Funktechniken",
+     "intro": "Welche Funktechnik steckt hinter dem jeweiligen Einsatz?",
+     "parts": [
+      {
+       "kind": "select",
+       "label": "Kabellose Maus am Laptop",
+       "options": [
+        "bitte wählen",
+        "GPS",
+        "Bluetooth",
+        "NFC",
+        "Wi-Fi"
+       ],
+       "p": 1,
+       "sol": "Bluetooth"
+      },
+      {
+       "kind": "select",
+       "label": "Die Navigations-App berechnet den Standort über Satelliten",
+       "options": [
+        "bitte wählen",
+        "GPS",
+        "Bluetooth",
+        "NFC",
+        "Wi-Fi"
+       ],
+       "p": 1,
+       "sol": "GPS"
+      },
+      {
+       "kind": "select",
+       "label": "Das Smartphone wird wenige Zentimeter an den Türleser gehalten und öffnet die Tür",
+       "options": [
+        "bitte wählen",
+        "GPS",
+        "Bluetooth",
+        "NFC",
+        "Wi-Fi"
+       ],
+       "p": 1,
+       "sol": "NFC"
+      },
+      {
+       "kind": "select",
+       "label": "Das Tablet im Besprechungsraum verbindet sich über einen Access Point mit dem Firmennetz",
+       "options": [
+        "bitte wählen",
+        "GPS",
+        "Bluetooth",
+        "NFC",
+        "Wi-Fi"
+       ],
+       "p": 1,
+       "sol": "Wi-Fi"
+      }
+     ],
+     "note": "Je richtige Zuordnung 1 P.",
+     "p": 4
+    },
+    {
+     "id": "A3",
+     "afb": "I",
+     "op": "Kreuze an",
+     "title": "Grundbegriffe",
+     "intro": "Kreuze jeweils die richtige Antwort an.",
+     "parts": [
+      {
+       "kind": "radio",
+       "label": "a)",
+       "text": "Wie viele Bits ergeben ein Byte?",
+       "options": [
+        "4",
+        "8",
+        "10",
+        "16"
+       ],
+       "p": 2,
+       "sol": "8"
+      },
+      {
+       "kind": "radio",
+       "label": "b)",
+       "text": "1 Mbps entspricht …",
+       "options": [
+        "1.000 bps",
+        "100.000 bps",
+        "1.000.000 bps",
+        "1.000.000.000 bps"
+       ],
+       "p": 2,
+       "sol": "1.000.000 bps"
+      },
+      {
+       "kind": "radio",
+       "label": "c)",
+       "text": "Der Durchsatz (Throughput) ist …",
+       "options": [
+        "die tatsächlich erreichte Übertragungsrate, die oft unter der Bandbreite liegt",
+        "die theoretische Höchstgeschwindigkeit eines Mediums",
+        "die Anzahl der Geräte, die ein Router verwalten kann",
+        "die Reichweite eines WLAN-Signals"
+       ],
+       "p": 2,
+       "sol": "die tatsächlich erreichte Übertragungsrate, die oft unter der Bandbreite liegt"
+      },
+      {
+       "kind": "radio",
+       "label": "d)",
+       "text": "Ein PC wird per Netzwerkkabel mit dem Router verbunden. Welcher Port am Router wird dafür genutzt?",
+       "options": [
+        "Internet-Port",
+        "LAN-/Ethernet-Port",
+        "WLAN-Antenne",
+        "Telefonanschluss (RJ-11)"
+       ],
+       "p": 2,
+       "sol": "LAN-/Ethernet-Port"
+      },
+      {
+       "kind": "radio",
+       "label": "e)",
+       "text": "Die Passphrase eines WLANs ist …",
+       "options": [
+        "das „WLAN-Passwort“",
+        "der Name des WLANs",
+        "die Adresse des Access Points",
+        "die Funkfrequenz"
+       ],
+       "p": 2,
+       "sol": "das „WLAN-Passwort“"
+      }
+     ],
+     "note": "Je richtige Antwort 2 P.",
+     "p": 10
+    },
+    {
+     "id": "A4",
+     "afb": "I",
+     "op": "Nenne",
+     "title": "Peer-to-Peer-Netz",
+     "intro": "Bisher arbeitet die Kanzlei als Peer-to-Peer-Netz (P2P).",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "a)",
+       "text": "Nenne eine Aufgabe, für die ein P2P-Netz ausreicht.",
+       "p": 2,
+       "sol": "Z. B. Dateien übertragen, Drucker gemeinsam nutzen (kleines Heim-/Büronetz). 2 P. bei klarer Aussage, 1 P. bei ungenauer.",
+       "rows": 2
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Nenne <strong>einen Nachteil</strong> eines P2P-Netzes.",
+       "p": 2,
+       "sol": "Einer von: keine zentrale Verwaltung, geringere Sicherheit, nicht skalierbar, Geräte sind Client und Server gleichzeitig und werden langsamer. 2 P. bei klarer Aussage, 1 P. bei ungenauer.",
+       "rows": 2
+      }
+     ],
+     "p": 4
+    },
+    {
+     "id": "A5",
+     "afb": "I",
+     "op": "Nenne",
+     "title": "Vernetzte Geräte außerhalb des Hauses",
+     "intro": "Nenne <strong>drei</strong> Arten vernetzter Geräte oder Techniken außerhalb von Haus und Büro, die mit dem Internet verbunden sein können.",
+     "parts": [
+      {
+       "kind": "text",
+       "label": "1)",
+       "text": "",
+       "p": 1,
+       "sol": "Smart Cars, RFID-Tags, Sensoren und Aktoren, medizinische Geräte (z. B. Insulinpumpe, Herzschrittmacher, Überwachungsmonitore), Smartwatch/Smart Glasses als Mobilgeräte ebenfalls akzeptieren. Je 1 P., keine Doppelung."
+      },
+      {
+       "kind": "text",
+       "label": "2)",
+       "text": "",
+       "p": 1,
+       "sol": "Smart Cars, RFID-Tags, Sensoren und Aktoren, medizinische Geräte (z. B. Insulinpumpe, Herzschrittmacher, Überwachungsmonitore), Smartwatch/Smart Glasses als Mobilgeräte ebenfalls akzeptieren. Je 1 P., keine Doppelung."
+      },
+      {
+       "kind": "text",
+       "label": "3)",
+       "text": "",
+       "p": 1,
+       "sol": "Smart Cars, RFID-Tags, Sensoren und Aktoren, medizinische Geräte (z. B. Insulinpumpe, Herzschrittmacher, Überwachungsmonitore), Smartwatch/Smart Glasses als Mobilgeräte ebenfalls akzeptieren. Je 1 P., keine Doppelung."
+      }
+     ],
+     "p": 3
+    },
+    {
+     "id": "A6",
+     "afb": "I",
+     "op": "Nenne",
+     "title": "Kabel im LAN",
+     "intro": "Nenne <strong>drei</strong> Kabelarten (Medien) für kabelgebundene Netze.",
+     "parts": [
+      {
+       "kind": "text",
+       "label": "1)",
+       "text": "",
+       "p": 1,
+       "sol": "Twisted-Pair-Kabel (Kategorie 5e/UTP, Ethernet-Patchkabel)"
+      },
+      {
+       "kind": "text",
+       "label": "2)",
+       "text": "",
+       "p": 1,
+       "sol": "Koaxialkabel"
+      },
+      {
+       "kind": "text",
+       "label": "3)",
+       "text": "",
+       "p": 1,
+       "sol": "Glasfaserkabel (Fiber-optic)"
+      }
+     ],
+     "note": "Reihenfolge beliebig. Powerline als sinnvolle Ergänzung ebenfalls akzeptieren.",
+     "p": 3
+    },
+    {
+     "id": "B1",
+     "afb": "II",
+     "op": "Erkläre / Erläutere",
+     "title": "Client und Server in der Kanzlei",
+     "intro": "Die Kanzlei will einen Server für E-Mail und die zentrale Mandantenablage anschaffen.",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "a)",
+       "text": "Erkläre den Unterschied zwischen Client und Server am Beispiel E-Mail in der Kanzlei.",
+       "p": 5,
+       "sol": "2 P. Server: stellt den Dienst bereit, Server-Software läuft dort; 2 P. Client: fordert Daten an und zeigt sie an, Client-Software (z. B. Mail-Programm) läuft am Arbeitsplatz; 1 P. korrektes Beispiel/Zusammenspiel.",
+       "rows": 4
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Erläutere, woran sich entscheidet, ob ein Computer Client oder Server ist, und warum ein einzelner Server gleichzeitig Datei- und E-Mail-Dienst anbieten kann.",
+       "p": 5,
+       "sol": "2 P.: Die installierte Software bestimmt die Rolle; 1 P.: Rechner kann Client, Server oder beides sein; 2 P.: Jeder Dienst braucht eigene Server-Software, ein Server kann mehrere Dienste für viele Clients gleichzeitig anbieten.",
+       "rows": 4
+      }
+     ],
+     "p": 10
+    },
+    {
+     "id": "B2",
+     "afb": "II",
+     "op": "Vergleiche / Wähle aus und begründe",
+     "title": "Kabel oder DSL?",
+     "intro": "Die neuen Räume liegen im Stadtgebiet; sowohl ein <strong>Kabelanschluss</strong> als auch ein <strong>DSL-Anschluss</strong> sind verfügbar. Mandanten laden regelmäßig große Dateien hoch und herunter.",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "a)",
+       "text": "Vergleiche Kabel- und DSL-Anschluss: Nenne je zwei Merkmale (Übertragungsweg, Modem, Besonderheiten).",
+       "p": 6,
+       "sol": "Je Technik 3 P. (Merkmal 1, 1 P.; Merkmal 2, 1 P.; Verständnis, 1 P.). Kabel: Signal im Koaxkabel des Kabelfernsehens, Kabelmodem trennt Internetsignal, hohe Bandbreite, immer verbunden. DSL: Telefonleitung, DSL-Modem trennt DSL- und Telefonsignal, Kanäle für Telefon/Download/Upload, Qualität und Geschwindigkeit hängen von Leitungsqualität und Entfernung zur Vermittlungsstelle ab.",
+       "rows": 4
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Wähle einen Anschluss für die Kanzlei und begründe deine Wahl.",
+       "p": 3,
+       "sol": "1 P. nachvollziehbare Wahl, 2 P. Begründung mit Bezug zum Szenario (Datenmenge, Bandbreite, Zuverlässigkeit); jede schlüssige Wahl akzeptieren.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "c)",
+       "text": "Ein Mitarbeiter will das Modem direkt an seinen Rechner anschließen und auf den Router verzichten. Erkläre, warum ein Router nötig ist.",
+       "p": 3,
+       "sol": "Je Aspekt 1 P., max. 3 P.: Schutz/Sicherheit der Geräte; Vergabe von IP-Adressen; eingebauter Switch für mehrere kabelgebundene Geräte; Access Point für WLAN-Geräte.",
+       "rows": 3
+      }
+     ],
+     "p": 12
+    },
+    {
+     "id": "B3",
+     "afb": "II",
+     "op": "Analysiere / Erläutere / Beschreibe",
+     "title": "WLAN-Konfiguration prüfen",
+     "intro": "Der Router der Kanzlei ist aktuell so eingestellt:<table class='cfg'><tr><th>Einstellung</th><th>Aktueller Wert</th></tr><tr><td>Netzwerkname (SSID)</td><td>Weber-Partner-TPLink-AX55</td></tr><tr><td>SSID-Broadcast</td><td>deaktiviert („damit Fremde das Netz nicht finden“)</td></tr><tr><td>Netzwerkmodus</td><td>nur 802.11ac</td></tr><tr><td>Verschlüsselung</td><td>WPA2</td></tr><tr><td>Gastzugang</td><td>nicht eingerichtet, Mandanten nutzen das Kanzlei-WLAN</td></tr></table><p>Ein älterer Etikettendrucker im Archiv unterstützt nur 802.11g und lässt sich aktuell nicht verbinden.</p>",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "Schwachstelle 1",
+       "text": "Nenne eine Schwachstelle oder ein Problem der Konfiguration und gib die passende Korrektur an.",
+       "p": 3,
+       "sol": "Je Schwachstelle 3 P. (1 P. Schwachstelle, 2 P. Korrektur). Drei mögliche, jede nur einmal wertbar: (1) Gerätemodell im Netzwerknamen, Korrektur: neutraler SSID-Name; (2) Netzwerkmodus nur ac, Drucker (g) kann nicht verbinden, Korrektur: gemischter Modus/Legacy-Modus; (3) kein Gastnetz, Korrektur: Gast-SSID mit Zugriff nur aufs Internet.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "Schwachstelle 2",
+       "text": "Nenne eine weitere, andere Schwachstelle mit passender Korrektur.",
+       "p": 3,
+       "sol": "Je Schwachstelle 3 P. (1 P. Schwachstelle, 2 P. Korrektur). Drei mögliche, jede nur einmal wertbar: (1) Gerätemodell im Netzwerknamen, Korrektur: neutraler SSID-Name; (2) Netzwerkmodus nur ac, Drucker (g) kann nicht verbinden, Korrektur: gemischter Modus/Legacy-Modus; (3) kein Gastnetz, Korrektur: Gast-SSID mit Zugriff nur aufs Internet.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "Schwachstelle 3",
+       "text": "Nenne eine weitere, andere Schwachstelle mit passender Korrektur.",
+       "p": 3,
+       "sol": "Je Schwachstelle 3 P. (1 P. Schwachstelle, 2 P. Korrektur). Drei mögliche, jede nur einmal wertbar: (1) Gerätemodell im Netzwerknamen, Korrektur: neutraler SSID-Name; (2) Netzwerkmodus nur ac, Drucker (g) kann nicht verbinden, Korrektur: gemischter Modus/Legacy-Modus; (3) kein Gastnetz, Korrektur: Gast-SSID mit Zugriff nur aufs Internet.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Herr Weber meint, durch den ausgeschalteten SSID-Broadcast sei das WLAN geschützt. Erläutere, warum das nicht ausreicht und welche Einstellung tatsächlich schützt.",
+       "p": 4,
+       "sol": "2 P.: Das Ausschalten verhindert den unbefugten Zugriff nicht (Name lässt sich ermitteln); 2 P.: Verschlüsselung (WPA2 oder höher, in der Konfiguration bereits vorhanden) beschränkt den Zugriff; legitime Geräte müssen den Namen manuell eingeben.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "c)",
+       "text": "Ein neuer Mitarbeiter will sein Android-Smartphone mit dem Kanzlei-WLAN verbinden, obwohl der Name nicht angezeigt wird. Beschreibe die Schritte.",
+       "p": 3,
+       "sol": "Je 1 P., drei von: Einstellungen öffnen und „Netzwerk hinzufügen“ wählen; SSID exakt (Groß-/Kleinschreibung) eingeben; Sicherheitstyp wählen; Passwort eingeben; speichern/verbinden.",
+       "rows": 3
+      }
+     ],
+     "p": 16
+    },
+    {
+     "id": "B4",
+     "afb": "II",
+     "op": "Erkläre / Beschreibe / Nenne",
+     "title": "Smartphones und Bluetooth",
+     "intro": "Die Smartphones der Mitarbeitenden und deren Zubehör sollen im Büro und unterwegs zuverlässig funktionieren.",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "a)",
+       "text": "Nenne und erkläre zwei Gründe, warum Smartphones im Büro das WLAN statt der Mobilfunkdaten nutzen sollten.",
+       "p": 4,
+       "sol": "Je 2 P. (1 P. Grund, 1 P. Erklärung): Datenvolumen des Mobilfunktarifs wird nicht verbraucht; WLAN-Funkeinheit braucht weniger Strom, Akku wird geschont.",
+       "rows": 3
+      },
+      {
+       "kind": "area",
+       "label": "b)",
+       "text": "Beschreibe den Ablauf einer Bluetooth-Kopplung zwischen Smartphone und Headset (vier Schritte).",
+       "p": 4,
+       "sol": "Je 1 P.: Bluetooth auf beiden Geräten einschalten; Headset in den sichtbaren Modus (discoverable) versetzen; Smartphone sucht Geräte und Headset wird ausgewählt; PIN/Passkey eingeben (wird danach gespeichert).",
+       "rows": 4
+      },
+      {
+       "kind": "area",
+       "label": "c)",
+       "text": "Nenne zwei Vorsichtsmaßnahmen, wenn Mitarbeitende in einem öffentlichen WLAN arbeiten.",
+       "p": 4,
+       "sol": "Je 2 P. (1 P. Maßnahme, 1 P. kurze Begründung): keine Zugangsdaten/Passwörter unverschlüsselt (Klartext) senden; VPN bei sensiblen Daten; nur verschlüsselte Verbindungen nutzen.",
+       "rows": 3
+      }
+     ],
+     "p": 12
+    },
+    {
+     "id": "C1",
+     "afb": "III",
+     "op": "Entwickle / Begründe",
+     "title": "Netzwerkkonzept für die Kanzlei",
+     "intro": "Die Kanzlei wächst auf 15 Mitarbeitende und braucht außerdem ein WLAN für Mandantenbesuch, Netzwerkdrucker, einen Smart-TV im Besprechungsraum und eine Überwachungskamera am Eingang. Mandantendaten müssen besonders geschützt werden.",
+     "parts": [
+      {
+       "kind": "area",
+       "label": "",
+       "text": "<strong>Entwickle</strong> ein Netzwerkkonzept. Beschreibe den Aufbau (kabelgebunden/WLAN), den Internetanschluss, den Umgang mit Mandantenbesuch und die Absicherung. <strong>Begründe</strong> deine Entscheidungen mit Bezug zur Situation und wäge dabei mindestens eine Alternative ab.",
+       "p": 20,
+       "sol": "Keine einzig richtige Lösung. Qualitätsmerkmale: (6 P.) schlüssiger Aufbau mit passenden Komponenten (Router mit Switch/Access Point, ggf. weitere Access Points, zentraler Server für Akten und E-Mail, Kabel für ortsfeste Geräte wie Drucker/Kamera/PCs, WLAN für mobile Geräte); (4 P.) begründeter Internetanschluss; (6 P.) Gastnetz für Mandanten getrennt mit Zugriff nur aufs Internet und Absicherung (WPA2 oder höher, kein Modellname in der SSID, ggf. MAC-Filter), besonderer Schutz der Mandantendaten; (4 P.) Begründungen mit Bezug zu Wachstum/Vertraulichkeit und Abwägung einer Alternative.",
+       "rows": 12
+      }
+     ],
+     "p": 20
+    }
+   ]
+  }
+ }
+}
